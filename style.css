@@ -540,6 +540,15 @@ textarea.input { height: auto; min-height: 150px; padding: .9rem 1rem; resize: v
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 
+/* ---------- Desktop fit fixes (2026-12-18) ---------- */
+@media (max-width: 1400px) and (min-width: 1121px) {
+  .radar-wrap { width: min(440px, 82%); }
+  .fc-1 { left: -4%; }
+  .fc-2 { right: -4%; }
+}
+.hero .scroll-cue { bottom: 72px; }
+@media (max-height: 820px) { .hero .scroll-cue { display: none; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .main-nav, .header-actions .lang, .header-actions .btn { display: none; }
