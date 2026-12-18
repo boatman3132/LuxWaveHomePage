@@ -1,6 +1,12 @@
 /* LuxWave 共用腳本：語言切換、導覽列下拉選單、手機選單、捲動動畫 */
 (function () {
   "use strict";
+  // 網址列不顯示 index.html：直接打開 /index.html 時改寫成 /
+  try {
+    if (/\/index\.html$/.test(location.pathname) && window.history && history.replaceState) {
+      history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+    }
+  } catch (e) {}
   var LANGS = ["zh-TW", "zh-CN", "en-US", "ja-JP"];
   var SHORT = { "zh-TW": "繁中", "zh-CN": "简中", "en-US": "EN", "ja-JP": "日本語" };
   var DEFAULT_LANG = "en-US";
