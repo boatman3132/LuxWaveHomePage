@@ -1,941 +1,421 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>LuxWave</title>
-  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    /* 全局樣式 */
-    :root {
-      --accent-color: #2563eb;
-      --hover-accent: #1d4ed8;
-    }
-
-    /* 主要布局 */
-    main {
-      display: flex;
-      min-height: 80vh;
-      flex-direction: row;
-      background-color: #f8fafc;
-    }
-
-
-
-
-
-/* 定義漸入動畫 */
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px); /* 從左側移入 */
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* 應用動畫到側邊欄 */
-.filter-sidebar {
-  opacity: 0; /* 初始狀態為隱藏 */
-  transform: translateX(-20px); /* 初始位移 */
-  animation: fadeInLeft 0.5s ease forwards; /* 動畫持續時間和緩動效果 */
-  animation-delay: 0.3s; /* 延遲 0.3 秒後開始動畫 */
-}
-
-
-    /* 左側篩選側邊欄 */
-    .filter-sidebar {
-      opacity: 0; /* 初始狀態為隱藏 */
-      padding: 2rem 1.5rem;
-      width: 120px;
-      position: fixed;
-      top: 150px; /* 根據 header 高度調整 */
-      overflow-y: auto; /* 如果內容過多，允許滾動 */
-      z-index: 1000; /* 確保側邊欄在其他內容之上 */
-    }
-
-    .filter-sidebar h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    .filter-sidebar ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .filter-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  background-color: white;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-btn:hover {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
-  transform: translateX(4px);
-}
-
-.filter-btn.active {
-  background-color: #f1f5f9;
-  border-color: #94a3b8;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.filter-icon {
-  width: 60px; /* 調整圖片大小 */
-  height: 60px; /* 調整圖片大小 */
-  object-fit: contain;
-}
-
-    /* 產品列表區域 */
-    .products-grid {
-      flex: 1;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    /* 產品卡片基本樣式 */
-    .product-card {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      background-color: #fff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      transition: box-shadow 0.3s ease;
-      max-width: 56rem;
-      margin: 0 auto;
-      width: 100%;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.5s ease forwards;
-    }
-
-    .product-card:hover {
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    /* 產品卡片動畫 */
-    .product-card:nth-child(1) { animation-delay: 0.1s; }
-    .product-card:nth-child(2) { animation-delay: 0.2s; }
-    .product-card:nth-child(3) { animation-delay: 0.3s; }
-    .product-card:nth-child(4) { animation-delay: 0.4s; }
-    .product-card:nth-child(5) { animation-delay: 0.5s; }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* 產品圖片 */
-    .product-image {
-      width: 8rem;
-      height: 8rem;
-      object-fit: contain;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .product-image:hover {
-      transform: scale(1.05);
-    }
-
-    /* 產品資訊區 */
-    .product-info {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      width: 10rem;
-    }
-
-    .product-info h3 {
-      font-size: 1.875rem;
-      font-weight: bold;
-      margin: 0;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .product-info h3:hover {
-      color: var(--accent-color);
-    }
-
-    /* Add 按鈕 */
-    .add-btn {
-      background-color: var(--accent-color);
-      color: white;
-      padding: 0.5rem 2rem;
-      border-radius: 0.5rem;
-      border: none;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
-
-    .add-btn:hover {
-      background-color: var(--hover-accent);
-      transform: translateY(-1px);
-    }
-
-    .add-btn:active {
-      transform: translateY(0);
-    }
-
-    /* 產品詳細資訊 */
-    .product-details {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .product-details p {
-      margin: 0;
-      color: #4b5563;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    /* 右側比較側邊欄 */
-    .compare-sidebar {
-      background: linear-gradient(to bottom, #ffffff, #f8fafc);
-      border-left: 1px solid #e2e8f0;
-      padding: 2rem 1.5rem;
-      width: 270px;
-      position: fixed;
-      top: 100px; /* 根據 header 高度調整 */
-      right: 0;
-      overflow-x: hidden; /* 禁止橫軸滾動 */
-      overflow-y: auto; /* 如果內容過多，允許縱軸滾動 */
-      max-height: 100vh; /* 限制最大高度為視窗高度的 80% */
-      z-index: 1000; /* 確保側邊欄在其他內容之上 */
-      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.02);
-      border-radius: 0.75rem; /* 增加圓角 */
-    }
-
-    .compare-sidebar.hidden {
-      transform: translateX(100%);
-    }
-
-    .compare-sidebar h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    #compare-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1.5rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .compare-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      background-color: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      color: #475569;
-      font-size: 0.95rem;
-    }
-
-    .remove-btn {
-      background: none;
-      border: none;
-      color: #ef4444;
-      cursor: pointer;
-      padding: 0.25rem;
-      border-radius: 0.375rem;
-      transition: all 0.2s ease;
-    }
-
-    .remove-btn:hover {
-      background-color: #fee2e2;
-      color: #dc2626;
-    }
-
-    #compare-btn {
-      width: 100%;
-      padding: 0.875rem 1.5rem;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
-      border: none;
-      border-radius: 0.75rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
-      margin-bottom: 1rem; /* 增加下邊界 */
-    }
-
-    #compare-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
-    }
-
-    #compare-btn:active {
-      transform: translateY(0);
-    }
-
-    #compare-btn.hidden {
-      display: none;
-    }
-
-/* 行動裝置適配樣式 */
-@media screen and (max-width: 960px) {
-  /* 主要布局調整 */
-  main {
-    flex-direction: column;
-    padding-top: 0; /* 移除上方預留空間 */
-  }
-
-  /* 左側篩選欄改為正常流動布局 */
-  .filter-sidebar {
-    position: static; /* 移除固定定位 */
-    width: 100%;
-    padding: 1rem;
-    background-color: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-    height: auto;
-    overflow-x: auto;
-  }
-
-  /* 篩選按鈕列表改為水平排列，並與螢幕寬度對齊 */
-  .filter-sidebar ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between; /* 讓按鈕均勻分布 */
-    gap: 0.5rem;
-    padding-bottom: 0.5rem;
-    width: 100%; /* 讓 ul 佔滿父容器的寬度 */
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
-  }
-
-  /* 隱藏滾動條但保持功能 */
-  .filter-sidebar ul::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* 調整篩選按鈕大小 */
-  .filter-btn {
-    padding: 0.5rem;
-    min-width: 50px;
-    flex-shrink: 0; /* 防止按鈕被壓縮 */
-    flex: 1; /* 讓按鈕均勻分配寬度 */
-    text-align: center; /* 讓按鈕內容居中 */
-  }
-
-  .filter-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .filter-btn.active {
-    transform: translateY(4px); /* 手機模式下向下偏移 */
-  }
-
-
-
-
-
-
-  @media screen and (max-width: 960px) {
-  /* 右側比較欄改為氣泡形式 */
-  .compare-sidebar {
-    position: fixed; /* 固定在右上角 */
-    top: 1rem; /* 距離頂部 1rem */
-    right: 1rem; /* 距離右側 1rem */
-    width: 100px; /* 降低寬度 */
-    padding: 0.75rem; /* 減少內距 */
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.75rem; /* 圓角 */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    z-index: 1000; /* 確保在最上層 */
-    max-height: 90vh; /* 限制高度 */
-    overflow-y: auto; /* 允許滾動 */
-  }
-
-  /* 隱藏時的狀態 */
-  .compare-sidebar.hidden {
-    transform: translateX(100%) translateY(-50%); /* 隱藏到右側 */
-  }
-
-  /* 比較標題 */
-  .compare-sidebar h3 {
-    font-size: 1rem; /* 縮小字體 */
-    margin-bottom: 0.75rem; /* 減少間距 */
-    padding-bottom: 0.5rem; /* 減少間距 */
-    border-bottom: 1px solid #e2e8f0; /* 縮小分隔線 */
-  }
-
-  /* 比較列表 */
-  #compare-list {
-    gap: 0.5rem; /* 減少間距 */
-  }
-
-  /* 比較項目 */
-  .compare-item {
-    padding: 0.5rem; /* 減少內距 */
-    font-size: 0.875rem; /* 縮小字體 */
-  }
-
-  /* 移除按鈕 */
-  .remove-btn {
-    padding: 0.125rem; /* 減少內距 */
-  }
-
-  /* 比較按鈕 */
-  #compare-btn {
-    padding: 0.5rem; /* 減少內距 */
-    font-size: 0.875rem; /* 縮小字體 */
-  }
-}
-
-
-
-
-
-
-  /* 產品列表容器 */
-  .products-grid {
-    padding: 1rem;
-    margin: 0 auto; /* 容器居中 */
-    max-width: 600px; /* 限制最大寬度 */
-    width: 100%;
-  }
-
-  /* 產品卡片調整 */
-  .product-card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 1.5rem;
-    gap: 1rem;
-    margin: 1rem auto; /* 卡片居中 */
-    max-width: calc(100% - 2rem); /* 左右各留 1rem 的間距 */
-    width: 100%;
-  }
-
-  .product-image {
-    width: 6rem;
-    height: 6rem;
-  }
-
-  .product-info {
-    width: 100%;
-  }
-
-  .product-details {
-    width: 100%;
-    text-align: left;
-  }
-}
-
-
-
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="homeTitleTag">LuxWave 璿機科技｜毫米波雷達模組與系統開發</title>
+  <meta name="description" content="璿機科技提供 60 GHz 與 77 GHz 毫米波雷達模組，應用於無人機、智慧交通、機器人與室內人員偵測；同時承接系統開發、網站架設與流程自動化，把技術落實在每天的工作裡。">
+  <meta name="theme-color" content="#040816">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="logo-area">
-      <a href="index.html">
-        <img src="images/luxwave-logo.png" alt="LuxWave Logo" class="logo" />
-      </a>
-      <h1 class="site-title" data-i18n="siteTitle">LuxWave 璿機科技</h1>
-    </div>
-    <nav class="main-nav">
-      <ul>
-        <!-- <li><a href="index.html" class="gradient-btn" data-i18n="home">首頁</a></li> -->
-        <li><a href="index.html" class="gradient-btn active" data-i18n="products">產品介紹</a></li>
-        <li><a href="services.html" class="gradient-btn" data-i18n="services">開發服務</a></li>
-        <li><a href="about.html" class="gradient-btn" data-i18n="about">關於我們</a></li>
-        <li><a href="contact_us.html" class="gradient-btn" data-i18n="contact_us">聯絡我們</a></li>
+<a class="skip-link" href="#main" data-i18n="skipLink">跳到主要內容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="LuxWave">
+      <img src="images/luxwave-logo.png" alt="LuxWave" width="139" height="30">
+      <span class="brand-sub" data-i18n="brandSub">璿機科技</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page"><span data-i18n="home">首頁</span></a></li>
+        <li class="nav-item has-dd">
+          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dropdown dropdown--mega">
+            <div class="dd-grid">
+              <a class="dd-item" href="products.html?filter=Drone">
+                <span class="dd-ico"><img src="images/sidebar-drone.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="drone">無人機</span><span class="dd-desc" data-i18n="menuDroneDesc">U 系列｜避障與仿地飛行</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Smart%20Traffic">
+                <span class="dd-ico"><img src="images/sidebar-smart-traffic.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="smartTraffic">智慧交通</span><span class="dd-desc" data-i18n="menuTrafficDesc">I 系列｜最遠 500 m，IP67</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Robot">
+                <span class="dd-ico"><img src="images/sidebar-robot.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="robotObstacle">機器人避障</span><span class="dd-desc" data-i18n="menuRobotDesc">R20｜機器人移動避障</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Indoor%20Person">
+                <span class="dd-ico"><img src="images/sidebar-indoor-person.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="indoorPerson">室內人員檢測</span><span class="dd-desc" data-i18n="menuIndoorDesc">H10｜室內人員偵測與追蹤</span></span>
+              </a>
+            </div>
+            <a class="dd-feature" href="products.html">
+              <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="rgba(120,190,255,.35)" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="98" stroke-dasharray="3 6"/></svg>
+              <strong data-i18n="menuFeatureTitle">60 GHz 與 77 GHz 雙頻段</strong>
+              <span data-i18n="menuFeatureDesc">每款模組皆提供兩種頻段版本，選兩款以上即可並排比較規格。</span>
+              <span class="link-arrow"><span data-i18n="navAllProducts">全部雷達產品</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+            </a>
+            <div class="dd-foot"><span data-i18n="navAllProductsDesc">15 款模組，依應用篩選與比較</span><a class="link-arrow" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+          </div>
+        </li>
+        <li class="nav-item has-dd">
+          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dropdown dropdown--list">
+            <a class="dd-item" href="services.html#services">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcAll">服務項目總覽</span><span class="dd-desc" data-i18n="menuSvcAllDesc">系統、網站、自動化、AI 與 App</span></span>
+            </a>
+            <a class="dd-item" href="services.html#cases">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcCases">實績案例</span><span class="dd-desc" data-i18n="menuSvcCasesDesc">企業官網、自動化與審查後台</span></span>
+            </a>
+            <a class="dd-item" href="services.html#process">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcProcess">合作流程</span><span class="dd-desc" data-i18n="menuSvcProcessDesc">從需求訪談到上線維運</span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
       </ul>
     </nav>
-    <div class="language-switch">
-      <label data-i18n="languageSwitch">Language</label>
-      <select id="languageSelect">
-        <option value="zh-TW">繁體中文</option>
-        <option value="zh-CN">简体中文</option>
-        <option value="en-US" selected>English</option>
-        <option value="ja-JP">日本語</option>
-      </select>
+    <div class="header-actions">
+      <div class="lang">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" data-i18n-aria="langLabel" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-lang-current>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="lang-menu" role="menu">
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh-TW">繁體中文<small>繁中</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh-CN">简体中文<small>简中</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="en-US">English<small>EN</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="ja-JP">日本語<small>JP</small></button>
+        </div>
+        <select id="languageSelect" class="lang-native" aria-hidden="true" tabindex="-1">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en-US">English</option>
+          <option value="ja-JP">日本語</option>
+        </select>
+      </div>
+      <a class="btn btn-primary btn-sm" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" data-i18n-aria="menuLabel" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-  </header>
-
-  <main>
-    <aside class="filter-sidebar fade-in-left">
-      <ul>
-        <li>
-          <button class="filter-btn" data-filter="Drone">
-            <img src="images/sidebar-drone.png" alt="Drone" class="filter-icon" />
-          </button>
-        </li>
-        <!-- <li>
-          <button class="filter-btn" data-filter="Automotive">
-            <img src="images/sidebar-automotive.png" alt="Automotive" class="filter-icon" />
-          </button>
-        </li> -->
-        <li>
-          <button class="filter-btn" data-filter="Smart Traffic">
-            <img src="images/sidebar-smart-traffic.png" alt="Smart Traffic" class="filter-icon" />
-          </button>
-        </li>
-        <li>
-          <button class="filter-btn" data-filter="Robot">
-            <img src="images/sidebar-robot.png" alt="Robot" class="filter-icon" />
-          </button>
-        </li>
-        <li>
-          <button class="filter-btn" data-filter="Indoor Person">
-            <img src="images/sidebar-indoor-person.png" alt="Indoor Person Detection" class="filter-icon" />
-          </button>
-        </li>
-      </ul>
-    </aside>
-
-    <!-- 產品列表區 -->
-    <section class="products-grid single-column">
-      <!-- 產品卡片將會透過 JavaScript 動態插入 -->
-    </section>
-
-    <aside class="compare-sidebar hidden">
-      <button id="compare-btn" class="hidden" data-i18n="compareButton">比較產品</button>
-      <ul id="compare-list">
-        <!-- 產品項目會動態插入這裡 -->
-      </ul>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <p>© 2026 LuxWave. All rights reserved.</p>
-  </footer>
-
-  <!-- 主程式碼 -->
-
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // 獲取語言選擇器
-    const languageSelect = document.getElementById('languageSelect');
-
-    // 初始載入時，根據預設語言更新篩選側邊欄
-    const initialLanguage = languageSelect.value;
-    updateFilterSidebar(initialLanguage);
-
-    // 監聽語言選擇器的 change 事件
-    languageSelect.addEventListener('change', (e) => {
-      const selectedLanguage = e.target.value; // 獲取選擇的語言值
-      updateFilterSidebar(selectedLanguage); // 更新篩選側邊欄
-    });
-
-    // 預設載入語系（如果沒有指定就用選擇器的值）
-    let currentLanguage = document.getElementById('languageSelect').value;
-
-    // 載入產品資料
-    loadProducts(currentLanguage).then(() => {
-      // 讓 body 顯示（若有做 loading 動畫可在這裡移除）
-      document.body.classList.remove('invisible');
-    });
-
-    // 語言選擇事件
-    document.getElementById('languageSelect').addEventListener('change', (e) => {
-      currentLanguage = e.target.value;
-      loadProducts(currentLanguage);
-      updateFilterSidebar(currentLanguage); // 更新篩選側邊欄
-    });
-
-    // 篩選按鈕事件
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyFilter(btn.getAttribute('data-filter'));
-      });
-    });
-
-    // 讀取 CSV 並建立產品卡
-    async function loadProducts(language) {
-      try {
-        // 根據語言載入對應檔案，若語言值是 zh-tw，對應檔案 Radar_Product_Details-zh-tw.csv
-        // const response = await fetch(`Radar_Product_Details-${language}.csv`);
-        const response = await fetch(`Radar_Product_Details-en-us.csv`);
-
-        if (!response.ok) {
-          console.error(`無法載入：Radar_Product_Details-${language}.csv`);
-          return;
-        }
-
-        const data = await response.text();
-        const rows = data.split("\n").filter(row => row.trim() !== "");
-        const headers = rows[0].split(",").map(header => header.trim());
-
-        // 建立 products 陣列
-        const products = rows.slice(1).map(row => {
-          const values = row.split(",").map(v => v.trim());
-          const product = {};
-          headers.forEach((header, index) => {
-            product[header] = values[index] || "N/A";
-          });
-          return product;
-        });
-
-        // 將 products 暫存到全域（或局部）變數，以便篩選使用
-        window.allProducts = products;
-        renderProducts(products);
-      } catch (error) {
-        console.error("載入產品資料時發生錯誤：", error);
-      }
-    }
-
-    // 渲染產品卡
-    function renderProducts(productsArray) {
-      const grid = document.querySelector('.products-grid');
-
-      // 清空網格前先做淡出動畫
-      const oldCards = grid.querySelectorAll('.product-card');
-      oldCards.forEach(card => {
-        card.style.animation = 'none';
-        card.style.opacity = '0';
-      });
-
-      // 短暫延遲後再重新渲染
-      setTimeout(() => {
-        grid.innerHTML = '';
-
-        // 獲取當前語言
-        const currentLanguage = document.getElementById('languageSelect').value;
-
-        productsArray.forEach((product, index) => {
-          const card = document.createElement('div');
-          card.classList.add('product-card');
-
-          // 設置動畫延遲
-          card.style.animationDelay = `${index * 0.1}s`;
-
-          let translated_product_application = product.Applications;
-          const currentLanguage = document.getElementById('languageSelect').value;
-
-
-if (currentLanguage === 'zh-TW') {
-  measurement = "測量範圍";
-  Dimensions = "尺寸";
-  Frequency = "頻率範圍";
-  if (product.Applications === 'Drone Obstacle Avoidance and Terrain Following') {
-    product_application = '無人機避障與防地飛行';
-  }
-  if (product.Applications === 'Automotive Corner Radar') {
-    product_application = '汽車角雷達';
-  }
-  if (product.Applications === 'Automotive Front Obstacle Avoidance Radar') {
-    product_application = '汽車前向避障雷達';
-  }
-  if (product.Applications === 'Smart Traffic Radar') {
-    product_application = '智慧交通';
-  }
-  if (product.Applications === 'Robot Obstacle Avoidance Radar') {
-    product_application = '機器人避障';
-  }
-  if (product.Applications === 'Indoor Personnel Detection Radar') {
-    product_application = '室內人員檢測';
-  }
-} else if (currentLanguage === 'zh-CN') {
-  measurement = "测量范围";
-  Dimensions = "尺寸";
-  Frequency = "频率范围";
-  if (product.Applications === 'Drone Obstacle Avoidance and Terrain Following') {
-    product_application = '无人机避障与防地飞行';
-  }
-  if (product.Applications === 'Automotive Corner Radar') {
-    product_application = '汽车角雷达';
-  }
-  if (product.Applications === 'Automotive Front Obstacle Avoidance Radar') {
-    product_application = '汽车前向避障雷达';
-  }
-  if (product.Applications === 'Smart Traffic Radar') {
-    product_application = '智能交通';
-  }
-  if (product.Applications === 'Robot Obstacle Avoidance Radar') {
-    product_application = '机器人避障';
-  }
-  if (product.Applications === 'Indoor Personnel Detection Radar') {
-    product_application = '室内人员检测';
-  }
-} else if (currentLanguage === 'en-US') {
-  measurement = "Measurement Range";
-  Dimensions = "Dimensions";
-  Frequency = "Frequency Range";
-  if (product.Applications === 'Drone Obstacle Avoidance and Terrain Following') {
-    product_application = 'Drone Obstacle Avoidance and Terrain Following';
-  }
-  if (product.Applications === 'Automotive Corner Radar') {
-    product_application = 'Automotive Corner Radar';
-  }
-
-  if (product.Applications === 'Automotive Front Obstacle Avoidance Radar') {
-    product_application = 'Automotive Front Obstacle Avoidance Radar';
-  }
-
-
-  if (product.Applications === 'Smart Traffic Radar') {
-    product_application = 'Smart Traffic Radar';
-  }
-  if (product.Applications === 'Robot Obstacle Avoidance Radar') {
-    product_application = 'Robot Obstacle Avoidance Radar';
-  }
-  if (product.Applications === 'Indoor Personnel Detection Radar') {
-    product_application = 'Indoor Personnel Detection Radar';
-  }
-} else if (currentLanguage === 'ja-JP') {
-  measurement = "測定範囲";
-  Dimensions = "サイズ";
-  Frequency = "周波数範囲";
-  if (product.Applications === 'Drone Obstacle Avoidance and Terrain Following') {
-    product_application = 'ドローンの障害物回避と地形追従';
-  }
-  if (product.Applications === 'Automotive Front Obstacle Avoidance Radar') {
-    product_application = '自動車前方障害物回避レーダー';
-  }
-  if (product.Applications === 'Automotive Corner Radar') {
-    product_application = '自動車コーナーレーダー';
-  }
-  if (product.Applications === 'Smart Traffic Radar') {
-    product_application = 'スマート交通レーダー';
-  }
-  if (product.Applications === 'Robot Obstacle Avoidance Radar') {
-    product_application = 'ロボットの障害物回避レーダー';
-  }
-  if (product.Applications === 'Indoor Personnel Detection Radar') {
-    product_application = '室内人員検出レーダー';
-  }
-}
-
-
-
-          card.innerHTML += `
-            <img src="images/product-${product['Product Name'].toLowerCase().replace(/\s+/g, '-')}.png" 
-                 alt="${product['Product Name']}" 
-                 class="product-image">
-            <div class="product-info">
-              <h3 class="product-name">${product['Product Name']}</h3>
-              <button class="add-btn" data-name="${product['Product Name']}"></button>
-            </div>
-            `;
-
-            card.innerHTML += `
-            <div class="product-details">
-              <p>${product_application}</p>
-                <p>${measurement} : ${product['Measurement Range']}</p>
-                <p>${Dimensions}: ${product.Dimensions}</p>
-                <p>${Frequency}: ${product['Frequency Range']}</p>
-            </div>
-          `;
-
-          // 根據當前語言設置按鈕文字
-          const addButton = card.querySelector('.add-btn');
-          addButton.textContent = translations[currentLanguage].addButton;
-
-          // 添加點擊事件到產品圖片和產品型號
-          const imageEl = card.querySelector('.product-image');
-          const nameEl = card.querySelector('.product-name');
-
-          [imageEl, nameEl].forEach(el => {
-            el.addEventListener('click', () => {
-              window.location.href = `comparison.html?products=${encodeURIComponent(product['Product Name'])}`;
-            });
-            el.style.cursor = 'pointer';
-          });
-
-          // 添加比較按鈕事件
-          addButton.addEventListener('click', () => {
-            addToCompare(product);
-          });
-
-          grid.appendChild(card);
-        });
-      }, 100); // 給予 100ms 的延遲以確保動畫順暢
-    }
-
-    // 加入比較
-    function addToCompare(product) {
-      const compareSidebar = document.querySelector('.compare-sidebar');
-      const compareList = document.getElementById('compare-list');
-      const compareBtn = document.getElementById('compare-btn');
-
-      // 檢查是否已經加入該產品
-      const existingProduct = compareList.querySelector(`[data-product="${product['Product Name']}"]`);
-      if (existingProduct) {
-        return; // 如果產品已存在，不重複添加
-      }
-
-      // 顯示側邊欄
-      compareSidebar.classList.remove('hidden');
-
-      // 創建新的比較項目
-      const item = document.createElement('li');
-      item.classList.add('compare-item');
-      item.setAttribute('data-product', product['Product Name']);
-
-      item.innerHTML = `
-        <span>${product['Product Name']}</span>
-        <button class="remove-btn" aria-label="移除 ${product['Product Name']}">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      `;
-
-      // 添加移除按鈕事件
-      const removeBtn = item.querySelector('.remove-btn');
-      removeBtn.addEventListener('click', () => {
-        item.remove();
-
-        // 如果沒有產品了，隱藏側邊欄
-        if (compareList.children.length === 0) {
-          compareSidebar.classList.add('hidden');
-        }
-
-        // 更新比較按鈕顯示狀態
-        updateCompareButtonVisibility();
-      });
-
-      compareList.appendChild(item);
-
-      // 更新比較按鈕顯示狀態
-      updateCompareButtonVisibility();
-    }
-
-    // 更新比較按鈕顯示狀態
-    function updateCompareButtonVisibility() {
-      const compareList = document.getElementById('compare-list');
-      const compareBtn = document.getElementById('compare-btn');
-
-      if (compareList.children.length >= 2) {
-        compareBtn.classList.remove('hidden');
-
-        // 更新比較按鈕點擊事件
-        compareBtn.onclick = () => {
-          // 獲取所有選擇的產品名稱
-          const productsToCompare = Array.from(compareList.children)
-            .map(li => li.getAttribute('data-product'));
-
-          // 將產品名稱以逗號分隔，並進行 URL 編碼
-          const productsQuery = productsToCompare.map(product => encodeURIComponent(product)).join('%2C');
-
-          // 導向到 comparison.html 頁面
-          window.location.href = `comparison.html?products=${productsQuery}`;
-        };
-      } else {
-        compareBtn.classList.add('hidden');
-      }
-    }
-
-    // 套用篩選
-    function applyFilter(filterKey) {
-      if (!window.allProducts) return;
-
-      let filtered = [];
-      switch (filterKey) {
-        case 'Drone':
-          filtered = window.allProducts.filter(p =>
-            p.Applications.includes('Drone Obstacle Avoidance and Terrain Following')
-          );
-          break;
-        case 'Automotive':
-          filtered = window.allProducts.filter(p =>
-            p.Applications.includes('Automotive Front Obstacle Avoidance Radar') ||
-            p.Applications.includes('Automotive Corner Radar')
-          );
-          break;
-        case 'Smart Traffic':
-          filtered = window.allProducts.filter(p =>
-            p.Applications.includes('Smart Traffic Radar')
-          );
-          break;
-        case 'Robot':
-          filtered = window.allProducts.filter(p =>
-            p.Applications.includes('Robot Obstacle Avoidance Radar')
-          );
-          break;
-        case 'Indoor Person':
-          filtered = window.allProducts.filter(p =>
-            p.Applications.includes('Indoor Personnel Detection Radar')
-          );
-          break;
-        default:
-          filtered = window.allProducts;
-      }
-
-      // 更新活動按鈕狀態
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.getAttribute('data-filter') === filterKey) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-
-      renderProducts(filtered);
-    }
-
-    // 更新篩選側邊欄的內容
-    function updateFilterSidebar(language) {
-      const filterTitle = document.querySelector('.filter-sidebar h3');
-      const filterButtons = document.querySelectorAll('.filter-sidebar .filter-btn');
-
-
-    }
-
-
-  });
-
-  
-</script>
-
-
-
-  <script src="translations.js"></script>
-  <script src="script.js"></script>
+  </div>
+</header>
+<div class="mobile-panel" id="mobile-panel">
+  <ul class="m-nav">
+    <li><a class="m-link" href="index.html" aria-current="page"><span data-i18n="home">首頁</span></a></li>
+    <li>
+      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-sub"><ul>
+              <li><a href="products.html?filter=Drone"><img src="images/sidebar-drone.png" alt=""><span data-i18n="drone">無人機</span></a></li>
+              <li><a href="products.html?filter=Smart%20Traffic"><img src="images/sidebar-smart-traffic.png" alt=""><span data-i18n="smartTraffic">智慧交通</span></a></li>
+              <li><a href="products.html?filter=Robot"><img src="images/sidebar-robot.png" alt=""><span data-i18n="robotObstacle">機器人避障</span></a></li>
+              <li><a href="products.html?filter=Indoor%20Person"><img src="images/sidebar-indoor-person.png" alt=""><span data-i18n="indoorPerson">室內人員檢測</span></a></li>
+              <li><a href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span></a></li>
+      </ul></div>
+    </li>
+    <li>
+      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-sub"><ul>
+              <li><a href="services.html#services"><span data-i18n="menuSvcAll">服務項目總覽</span></a></li>
+              <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
+              <li><a href="services.html#process"><span data-i18n="menuSvcProcess">合作流程</span></a></li>
+      </ul></div>
+    </li>
+    <li><a class="m-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
+    <li><a class="m-link" href="contact_us.html"><span data-i18n="contact_us">聯絡我們</span></a></li>
+  </ul>
+  <p class="m-label" data-i18n="langLabel">語言</p>
+  <div class="m-langs">
+        <button type="button" data-lang="zh-TW" aria-checked="false">繁體中文</button>
+        <button type="button" data-lang="zh-CN" aria-checked="false">简体中文</button>
+        <button type="button" data-lang="en-US" aria-checked="false">English</button>
+        <button type="button" data-lang="ja-JP" aria-checked="false">日本語</button>
+  </div>
+  <a class="btn btn-primary" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+</div>
+<main id="main">
+<section class="hero">
+  <span class="glow-2" aria-hidden="true"></span>
+  <div class="container hero-grid">
+    <div>
+      <span class="chip" data-reveal><span class="dot"></span><span data-i18n="homeChip">毫米波雷達 × 軟體開發</span></span>
+      <h1 data-reveal style="--d:.08s"><span class="line" data-i18n="homeTitle1">讓感測與系統，</span><span class="line grad-text" data-i18n="homeTitle2">看得更遠、做得更準。</span></h1>
+      <p class="hero-lead" data-i18n="homeLead" data-reveal style="--d:.16s">璿機科技提供 60 GHz 與 77 GHz 毫米波雷達模組，應用於無人機、智慧交通、機器人與室內人員偵測；同時承接系統開發、網站架設與流程自動化，把技術落實在每天的工作裡。</p>
+      <div class="hero-actions" data-reveal style="--d:.24s">
+        <a class="btn btn-primary" href="products.html"><span data-i18n="homeBtnProducts">探索雷達產品</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+        <a class="btn btn-ghost" href="services.html"><span data-i18n="homeBtnServices">了解開發服務</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+      </div>
+    </div>
+    <div class="radar-wrap" data-reveal style="--d:.2s" aria-hidden="true">
+      <div class="radar-outer"></div>
+      <div class="radar"></div>
+      <div class="radar-sweep"></div>
+      <span class="blip" style="left:68%;top:26%;animation-delay:-.6s"></span>
+      <span class="blip" style="left:30%;top:36%;animation-delay:-3.8s"></span>
+      <span class="blip" style="left:74%;top:66%;animation-delay:-1.9s"></span>
+      <span class="blip" style="left:38%;top:74%;animation-delay:-3.0s"></span>
+      <div class="radar-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg></div>
+      <div class="float-card fc-1"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a16 16 0 0 1 16-16"/><path d="M8 20a12 12 0 0 1 12-12"/><path d="M12 20a8 8 0 0 1 8-8"/><circle cx="4" cy="20" r="1.5" fill="currentColor"/></svg></span><div><b>500 m</b><small data-i18n="fcRange">最遠偵測距離</small></div></div>
+      <div class="float-card fc-2"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div><b>0.02 m</b><small data-i18n="fcAccuracy">距離精度</small></div></div>
+      <div class="float-card fc-3"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0 2 3 2 3"/></svg></span><div><b>60 / 77 GHz</b><small data-i18n="fcBands">雙頻段可選</small></div></div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-card" data-reveal>
+      <div class="stat"><div class="stat-num">15</div><div class="stat-label" data-i18n="statModels">款雷達模組型號</div></div>
+      <div class="stat"><div class="stat-num">500<em>m</em></div><div class="stat-label" data-i18n="statRange">最遠偵測距離（I500）</div></div>
+      <div class="stat"><div class="stat-num">0.02<em>m</em></div><div class="stat-label" data-i18n="statAccuracy">最佳距離精度</div></div>
+      <div class="stat"><div class="stat-num">±60<em>°</em></div><div class="stat-label" data-i18n="statFov">水平視場角（全系列）</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow" data-i18n="homeLinesEyebrow">我們做什麼</p>
+      <h2 data-i18n="homeLinesTitle">從感測硬體到軟體系統</h2>
+      <p data-i18n="homeLinesDesc">兩條產品線，同一個目標：讓機器與組織更準確地掌握現場狀況。</p>
+    </div>
+    <div class="lines">
+      <a class="line-card line-card--photo" href="products.html" data-reveal>
+        <img class="bg-img" src="images/img_homepage.jpg" alt="" loading="lazy">
+        <span class="line-tag" data-i18n="lineRadarTag">雷達模組</span>
+        <div class="line-body">
+          <h3 data-i18n="lineRadarTitle">毫米波雷達模組</h3>
+          <p data-i18n="lineRadarDesc">15 款模組涵蓋 60 GHz 與 77 GHz 頻段，偵測距離從 0.3 m 到 500 m，支援 CAN、RS485、RS422、TTL 與 RJ45 等介面。</p>
+          <div class="line-specs"><span>60 GHz</span><span>77 GHz</span><span>0.3–500 m</span><span>CAN · RS485 · RJ45</span></div>
+          <span class="link-arrow"><span data-i18n="lineRadarLink">瀏覽全部產品</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="line-card line-card--code" href="services.html" data-reveal style="--d:.1s">
+        <span class="line-tag" data-i18n="lineSoftTag">開發服務</span>
+        <div class="code-win" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>automation.py</span></div>
+<pre><span class="c"># 每天早上自動整理資料</span>
+<span class="k">def</span> <span class="f">daily_report</span>():
+    rows = fetch(<span class="s">"apps"</span>)
+    diff = compare(rows, last_week)
+    notify(team, diff)  <span class="cursor"></span></pre>
+        </div>
+        <div class="line-body">
+          <h3 data-i18n="lineSoftTitle">系統開發與網站架設</h3>
+          <p data-i18n="lineSoftDesc">管理後台、企業官網、流程自動化與 AI 應用整合，從需求訪談到上線維運都由我們負責。</p>
+          <span class="link-arrow"><span data-i18n="lineSoftLink">查看服務與案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow" data-i18n="homeAppsEyebrow">應用場景</p>
+        <h2 data-i18n="homeAppsTitle">為不同場景設計的雷達</h2>
+        <p data-i18n="homeAppsDesc">選擇應用場景，直接看到對應的型號與規格。</p>
+      </div>
+      <a class="btn btn-outline" href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+    </div>
+    <div class="apps">
+      <a class="app-tile" href="products.html?filter=Drone" data-reveal style="--d:0.00s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-drone.png" alt=""></span><span class="app-count" data-i18n="appCount8">8 款型號</span></div>
+        <h3 data-i18n="drone">無人機</h3>
+        <p data-i18n="appDroneDesc">偵測 1–200 m，最輕 30 g 以下，適合避障與仿地飛行。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile" href="products.html?filter=Smart%20Traffic" data-reveal style="--d:0.08s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-smart-traffic.png" alt=""></span><span class="app-count" data-i18n="appCount4">4 款型號</span></div>
+        <h3 data-i18n="smartTraffic">智慧交通</h3>
+        <p data-i18n="appTrafficDesc">最遠 500 m、最多追蹤 256 個目標，IP67 防水。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile" href="products.html?filter=Robot" data-reveal style="--d:0.16s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-robot.png" alt=""></span><span class="app-count" data-i18n="appCount1">1 款型號</span></div>
+        <h3 data-i18n="robotObstacle">機器人避障</h3>
+        <p data-i18n="appRobotDesc">偵測 1–20 m，40×40 mm 小尺寸，俯仰視角 ±26°。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile" href="products.html?filter=Indoor%20Person" data-reveal style="--d:0.24s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-indoor-person.png" alt=""></span><span class="app-count" data-i18n="appCount2">2 款型號</span></div>
+        <h3 data-i18n="indoorPerson">室內人員檢測</h3>
+        <p data-i18n="appIndoorDesc">偵測 0.3–10 m，俯仰視角 ±30°，最多 10 個目標。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow" data-i18n="homeSvcEyebrow">開發服務</p>
+        <h2 data-i18n="homeSvcTitle">把繁瑣的人工流程，交給系統處理</h2>
+        <p data-i18n="homeSvcDesc">從企業官網到多角色管理後台，我們依您的實際作業流程量身打造。</p>
+      </div>
+      <a class="btn btn-ghost" href="services.html"><span data-i18n="homeSvcAll">查看全部服務</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+    </div>
+    <div class="svc-rows">
+      <a class="svc-row" href="services.html#services" data-reveal>
+        <span class="svc-num">01</span>
+        <h3 data-i18n="svcS1Title">系統開發</h3>
+        <p data-i18n="svcS1Desc">管理後台、資料庫與多角色權限系統，依實際作業流程客製，支援檔案上傳、線上審核與統計報表。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="svc-row" href="services.html#services" data-reveal>
+        <span class="svc-num">02</span>
+        <h3 data-i18n="svcS2Title">網站架設</h3>
+        <p data-i18n="svcS2Desc">企業官網、形象網站與多語系網站，響應式設計，手機與電腦都好用；可依需求符合資安規範與無障礙網站規範。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="svc-row" href="services.html#services" data-reveal>
+        <span class="svc-num">03</span>
+        <h3 data-i18n="svcS3Title">流程自動化與資料蒐集</h3>
+        <p data-i18n="svcS3Desc">以 Python、Google Apps Script 與 GitHub Actions 建置排程任務，自動蒐集、比對與彙整資料，減少重複的人工作業。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="svc-row" href="services.html#services" data-reveal>
+        <span class="svc-num">04</span>
+        <h3 data-i18n="svcS4Title">AI 應用整合</h3>
+        <p data-i18n="svcS4Desc">導入 OCR 文件辨識、語音辨識與大型語言模型（LLM），可選擇在本地端運算，兼顧效能與資料隱私。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="svc-row" href="services.html#services" data-reveal>
+        <span class="svc-num">05</span>
+        <h3 data-i18n="svcS5Title">App 與瀏覽器擴充功能</h3>
+        <p data-i18n="svcS5Desc">iOS App 與 Chrome 擴充功能開發，結合地圖、即時資料與 AI，打造貼近實際使用情境的工具。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow" data-i18n="homeCasesEyebrow">實績案例</p>
+        <h2 data-i18n="homeCasesTitle">近期完成的專案</h2>
+        <p data-i18n="svcCasesNote">部分案例依委託單位要求不公開名稱。</p>
+      </div>
+      <a class="link-arrow" href="services.html#cases"><span data-i18n="homeCasesAll">看全部案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="cases">
+      <article class="case-card" data-reveal style="--d:0.0s">
+        <div class="case-visual v1"><span class="cv-label">Website</span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="12" width="52" height="38" rx="5"/><path d="M6 21h52"/><circle cx="12" cy="16.5" r="1.4" fill="#fff"/><circle cx="17" cy="16.5" r="1.4" fill="#fff"/><path d="M14 30h20M14 37h14"/><rect x="40" y="28" width="11" height="14" rx="2"/></svg></div>
+        <div class="case-body">
+          <div class="case-meta"><span class="tag" data-i18n="svcC1Tag">網站架設</span><span class="case-client" data-i18n="svcC1Client">榮炭科技股份有限公司</span></div>
+          <h3 data-i18n="svcC1Title">企業官網設計</h3>
+          <p data-i18n="svcC1Desc">為鋰電池負極材料製造商設計企業官網。首頁採單頁式版面，依序呈現公司簡介、產品與服務、亮點績效數據與台灣及國際合作夥伴；網站提供繁體中文、簡體中文、英文與日文四種語言，並支援手機瀏覽。</p>
+          <a class="link-arrow" href="https://www.lttech.com.tw/" target="_blank" rel="noopener"><span data-i18n="svcC1Link">前往網站</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+      <article class="case-card" data-reveal style="--d:0.08s">
+        <div class="case-visual v2"><span class="cv-label">Automation</span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="18" height="14" rx="3"/><rect x="40" y="25" width="18" height="14" rx="3"/><rect x="6" y="42" width="18" height="14" rx="3"/><path d="M24 15h6a4 4 0 0 1 4 4v9a4 4 0 0 0 4 4h2M24 49h6a4 4 0 0 0 4-4v-9a4 4 0 0 1 4-4"/><path d="m11 49 3 3 5-6"/></svg></div>
+        <div class="case-body">
+          <div class="case-meta"><span class="tag" data-i18n="svcC2Tag">流程自動化</span><span class="case-client" data-i18n="svcC2Client">某產業公會</span></div>
+          <h3 data-i18n="svcC2Title">App 資安標章申請流程自動化</h3>
+          <p data-i18n="svcC2Desc">為行動應用程式資安標章業務建置一系列自動化工具：每日檢查 iOS 與 Android 雙平台的上架版本、比對申請廠商的官網資訊、以 OCR 檢查申請文件上的簽章、統計審查人員的工作量，並每日自動彙整產業新聞。原本要人工逐筆查核的工作，改由排程程式每天完成。</p>
+          
+        </div>
+      </article>
+      <article class="case-card" data-reveal style="--d:0.16s">
+        <div class="case-visual v3"><span class="cv-label">Portal</span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 6H16a4 4 0 0 0-4 4v44a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V20z"/><path d="M38 6v14h14M20 30h16M20 38h10"/><circle cx="42" cy="44" r="8"/><path d="m39 44 2 2 4-4"/></svg></div>
+        <div class="case-body">
+          <div class="case-meta"><span class="tag" data-i18n="svcC3Tag">系統開發・網站架設</span><span class="case-client" data-i18n="svcC3Client">某委託機構</span></div>
+          <h3 data-i18n="svcC3Title">公開網站與報告審查後台</h3>
+          <p data-i18n="svcC3Desc">建置對外公開網站（最新消息、單位介紹）與登入制管理後台。後台分為管理員、審查委員與實驗室三種角色：實驗室線上上傳報告，審查委員線上審查並回覆結果，管理員維護網站內容。系統依委託單位要求，符合台灣資安規範與無障礙網站規範。</p>
+          
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white section--tight">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow" data-i18n="svcProcessTitle">合作流程</p>
+      <h2 data-i18n="svcProcessDesc">每個階段都與您確認，讓專案進度清楚透明。</h2>
+    </div>
+    <ol class="process">
+      <li data-reveal style="--d:0.08s"><h3 data-i18n="svcP1Title">需求訪談</h3><p data-i18n="svcP1Desc">了解現行作業流程與痛點，確認目標與範圍。</p></li>
+      <li data-reveal style="--d:0.16s"><h3 data-i18n="svcP2Title">規劃與報價</h3><p data-i18n="svcP2Desc">提出系統架構、功能清單與時程。</p></li>
+      <li data-reveal style="--d:0.24s"><h3 data-i18n="svcP3Title">開發與測試</h3><p data-i18n="svcP3Desc">分階段交付，每一步都與您確認。</p></li>
+      <li data-reveal style="--d:0.32s"><h3 data-i18n="svcP4Title">驗收交付</h3><p data-i18n="svcP4Desc">提供操作說明與結案文件。</p></li>
+      <li data-reveal style="--d:0.40s"><h3 data-i18n="svcP5Title">維運支援</h3><p data-i18n="svcP5Desc">上線後的問題處理與功能調整。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight tech-strip">
+    <p class="tech-caption" data-i18n="svcTechDesc">我們常用的工具與技術</p>
+    <div class="marquee"><div class="marquee-track"><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span><span class="tech-pill">Google Apps Script</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">HTML / CSS / JavaScript</span><span class="tech-pill" data-i18n="svcTech6">無障礙網站</span><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span><span class="tech-pill">Google Apps Script</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">HTML / CSS / JavaScript</span><span class="tech-pill" data-i18n="svcTech6">無障礙網站</span><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span></div></div>
+    <div class="marquee marquee--rev"><div class="marquee-track"><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span><span class="tech-pill" data-i18n="svcTech2">OCR 文件辨識</span><span class="tech-pill" data-i18n="svcTech3">語音辨識</span><span class="tech-pill" data-i18n="svcTech4">本地 LLM 推論</span><span class="tech-pill" data-i18n="svcTech5">AI 工具整合</span><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span><span class="tech-pill" data-i18n="svcTech2">OCR 文件辨識</span><span class="tech-pill" data-i18n="svcTech3">語音辨識</span><span class="tech-pill" data-i18n="svcTech4">本地 LLM 推論</span><span class="tech-pill" data-i18n="svcTech5">AI 工具整合</span><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span></div></div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div class="ring-deco" aria-hidden="true"><div class="radar"></div><div class="radar-sweep"></div></div>
+      <div>
+        <h2 data-i18n="ctaTitle">有想法？我們一起把它做出來。</h2>
+        <p data-i18n="ctaDesc">無論是雷達模組選型或系統開發需求，歡迎與我們聯繫，我們會儘快回覆。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+        <a class="cta-mail" href="mailto:sales@luxwave.biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>sales@luxwave.biz</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/luxwave-logo.png" alt="LuxWave" width="139" height="30">
+        <p data-i18n="footerTagline">毫米波雷達模組與客製化軟體開發。</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerProducts">產品</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?filter=Drone"><span data-i18n="drone">無人機</span></a></li>
+          <li><a href="products.html?filter=Smart%20Traffic"><span data-i18n="smartTraffic">智慧交通</span></a></li>
+          <li><a href="products.html?filter=Robot"><span data-i18n="robotObstacle">機器人避障</span></a></li>
+          <li><a href="products.html?filter=Indoor%20Person"><span data-i18n="indoorPerson">室內人員檢測</span></a></li>
+          <li><a href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerCompany">公司</h4>
+        <ul class="footer-links">
+          <li><a href="services.html"><span data-i18n="services">開發服務</span></a></li>
+          <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
+          <li><a href="about.html"><span data-i18n="about">關於我們</span></a></li>
+          <li><a href="contact_us.html"><span data-i18n="contact_us">聯絡我們</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerContact">聯絡資訊</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:sales@luxwave.biz">sales@luxwave.biz</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+886909934171">+886-909-934-171</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="contactAddress">103022 台北市大同區南京西路61號7樓</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">LuxWave</div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> <span data-i18n="footerRights">璿機科技有限公司 版權所有</span></p>
+      <button type="button" class="to-top" data-i18n-aria="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+  </div>
+</footer>
+<script src="translations.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

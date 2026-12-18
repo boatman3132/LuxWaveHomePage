@@ -1,597 +1,443 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>LuxWave</title>
-  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
-  <link rel="shortcut icon" href="favicon/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
-  <link rel="manifest" href="favicon/site.webmanifest" />
-
-  <link rel="icon" href="images/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-
-/* 表單漸入動畫 */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px); /* 從下方 20px 開始 */
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0); /* 回到原始位置 */
-  }
-}
-
-.form-container {
-  animation: fadeIn 0.9s ease-out; /* 應用淡入動畫 */
-  opacity: 0; /* 初始狀態為透明 */
-  animation-fill-mode: forwards; /* 保持動畫結束後的狀態 */
-}
-
-    /* 基本重置 */
-body {
-  font-family: 'Roboto', sans-serif;
-  background-color: #f4f7f6;
-  color: #333;
-  margin: 0;
-  padding: 0;
-  line-height: 1.6;
-}
-
-
-.contact-info {
-  max-width: 700px;
-  margin: 0 auto; /* Center the section horizontally */
-  padding: 20px; /* Optional: Add some padding for better spacing */
-}
-
-.contact-info iframe {
-  max-width: 100%;
-  height: 400px; /* Set the height to 600px */
-}
-/* 表單容器 */
-.form-container {
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 30px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-/* 表單行 */
-
-/* 姓名輸入框的容器 */
-.name-row {
-  display: flex;
-  gap: 20px; /* 設置兩個輸入框之間的間距 */
-}
-
-.name-group {
-  flex: 1; /* 讓兩個輸入框平分寬度 */
-}
-
-.name-group input[type="text"] {
-  width: 100%; /* 讓輸入框佔滿父容器的寬度 */
-}
-
-.form-row {
-  margin-bottom: 20px;
-}
-
-.form-row label {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: #555;
-  margin-bottom: 8px;
-}
-
-.form-row input[type="text"],
-.form-row input[type="email"],
-.form-row textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-row input[type="text"]:focus,
-.form-row input[type="email"]:focus,
-.form-row textarea:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
-  outline: none;
-}
-
-.form-row textarea {
-  resize: vertical;
-  min-height: 150px;
-}
-
-/* 產品按鈕組 */
-.button-group {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.product-button {
-  background: #f1f1f1;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #555;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.product-button:hover {
-  background: #e0e0e0;
-  transform: translateY(-2px);
-}
-
-.product-button.selected {
-  background: #007bff;
-  color: #fff;
-}
-
-/* 產品表格 */
-.product-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-  background: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-}
-
-.product-table th,
-.product-table td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-}
-
-.product-table th {
-  background-color: #f8f9fa;
-  font-weight: 600;
-  color: #333;
-}
-
-.product-table tr:hover {
-  background-color: #f9f9f9;
-}
-
-.product-table input[type="checkbox"] {
-  margin: 0;
-  transform: scale(1.2);
-  cursor: pointer;
-}
-
-/* 提交按鈕 */
-.form-row button[type="submit"] {
-  background: #007bff;
-  color: #fff;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.form-row button[type="submit"]:hover {
-  background: #0056b3;
-  transform: translateY(-2px);
-}
-
-/* 加載動畫 */
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: fixed; /* 固定定位 */
-  top: 50%; /* 垂直置中 */
-  left: 50%; /* 水平置中 */
-  transform: translate(-50%, -50%); /* 確保完全置中 */
-  background: rgba(255, 255, 255, 0.9); /* 半透明背景 */
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  z-index: 1000; /* 確保在最上層 */
-}
-
-.loader {
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #007bff;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 1s linear infinite;
-  margin-bottom: 20px; /* 與文字的間距 */
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.loading p {
-  margin: 0; /* 移除文字的上邊距 */
-  font-size: 14px;
-  color: #555;
-}
-
-/* 響應式設計 */
-@media (max-width: 768px) {
-  .form-container {
-    padding: 20px;
-  }
-
-  .button-group {
-    flex-direction: column;
-  }
-
-  .product-button {
-    width: 100%;
-  }
-
-  /* 隱藏產品選擇部分的初始狀態 */
-  .product-selection {
-    display: none; /* 初始隱藏 */
-    margin-top: 20px; /* 與上方內容的間距 */
-    transition: opacity 0.3s ease; /* 淡入淡出效果 */
-  }
-
-  /* 顯示產品選擇部分 */
-  .product-selection.visible {
-    display: block;
-    opacity: 1;
-  }
-}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="contactTitleTag">聯絡我們｜LuxWave 璿機科技</title>
+  <meta name="description" content="填寫表單，或直接來信、來電，我們會儘快回覆。">
+  <meta name="theme-color" content="#040816">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <!-- 頁頭內容保持不變 -->
-    <div class="logo-area">
-      <a href="index.html">
-        <img src="images/luxwave-logo.png" alt="LuxWave Logo" class="logo" />
-      </a>
-      <h1 class="site-title" data-i18n="siteTitle">LuxWave 璿機科技</h1>
-    </div>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html" class="gradient-btn" data-i18n="products">產品介紹</a></li>
-        <li><a href="services.html" class="gradient-btn" data-i18n="services">開發服務</a></li>
-        <li><a href="about.html" class="gradient-btn" data-i18n="about">關於我們</a></li>
-        <li><a href="contact_us.html" class="gradient-btn active" data-i18n="contact_us">聯絡我們</a></li>
+<a class="skip-link" href="#main" data-i18n="skipLink">跳到主要內容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="LuxWave">
+      <img src="images/luxwave-logo.png" alt="LuxWave" width="139" height="30">
+      <span class="brand-sub" data-i18n="brandSub">璿機科技</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="index.html"><span data-i18n="home">首頁</span></a></li>
+        <li class="nav-item has-dd">
+          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dropdown dropdown--mega">
+            <div class="dd-grid">
+              <a class="dd-item" href="products.html?filter=Drone">
+                <span class="dd-ico"><img src="images/sidebar-drone.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="drone">無人機</span><span class="dd-desc" data-i18n="menuDroneDesc">U 系列｜避障與仿地飛行</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Smart%20Traffic">
+                <span class="dd-ico"><img src="images/sidebar-smart-traffic.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="smartTraffic">智慧交通</span><span class="dd-desc" data-i18n="menuTrafficDesc">I 系列｜最遠 500 m，IP67</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Robot">
+                <span class="dd-ico"><img src="images/sidebar-robot.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="robotObstacle">機器人避障</span><span class="dd-desc" data-i18n="menuRobotDesc">R20｜機器人移動避障</span></span>
+              </a>
+              <a class="dd-item" href="products.html?filter=Indoor%20Person">
+                <span class="dd-ico"><img src="images/sidebar-indoor-person.png" alt=""></span>
+                <span><span class="dd-title" data-i18n="indoorPerson">室內人員檢測</span><span class="dd-desc" data-i18n="menuIndoorDesc">H10｜室內人員偵測與追蹤</span></span>
+              </a>
+            </div>
+            <a class="dd-feature" href="products.html">
+              <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="rgba(120,190,255,.35)" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="98" stroke-dasharray="3 6"/></svg>
+              <strong data-i18n="menuFeatureTitle">60 GHz 與 77 GHz 雙頻段</strong>
+              <span data-i18n="menuFeatureDesc">每款模組皆提供兩種頻段版本，選兩款以上即可並排比較規格。</span>
+              <span class="link-arrow"><span data-i18n="navAllProducts">全部雷達產品</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+            </a>
+            <div class="dd-foot"><span data-i18n="navAllProductsDesc">15 款模組，依應用篩選與比較</span><a class="link-arrow" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+          </div>
+        </li>
+        <li class="nav-item has-dd">
+          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dropdown dropdown--list">
+            <a class="dd-item" href="services.html#services">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcAll">服務項目總覽</span><span class="dd-desc" data-i18n="menuSvcAllDesc">系統、網站、自動化、AI 與 App</span></span>
+            </a>
+            <a class="dd-item" href="services.html#cases">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcCases">實績案例</span><span class="dd-desc" data-i18n="menuSvcCasesDesc">企業官網、自動化與審查後台</span></span>
+            </a>
+            <a class="dd-item" href="services.html#process">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcProcess">合作流程</span><span class="dd-desc" data-i18n="menuSvcProcessDesc">從需求訪談到上線維運</span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
       </ul>
     </nav>
-    <div class="language-switch">
-      <label data-i18n="languageSwitch">Language</label>
-      <select id="languageSelect">
-        <option value="zh-TW">繁體中文</option>
-        <option value="zh-CN">简体中文</option>
-        <option value="en-US">English</option>
-        <option value="ja-JP">日本語</option>
-      </select>
+    <div class="header-actions">
+      <div class="lang">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="true" data-i18n-aria="langLabel" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-lang-current>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="lang-menu" role="menu">
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh-TW">繁體中文<small>繁中</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh-CN">简体中文<small>简中</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="en-US">English<small>EN</small></button>
+            <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="ja-JP">日本語<small>JP</small></button>
+        </div>
+        <select id="languageSelect" class="lang-native" aria-hidden="true" tabindex="-1">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en-US">English</option>
+          <option value="ja-JP">日本語</option>
+        </select>
+      </div>
+      <a class="btn btn-primary btn-sm" href="contact_us.html" aria-current="page"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" data-i18n-aria="menuLabel" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-  </header>
-
-
-<section class="contact-info">
-  <br></br>
-  <h2 data-i18n="mapLocation">地圖位置</h2>
-  <p data-i18n="contactAddress">103台北市大同區南京西路61號7樓</p>
-  <br></br>
-  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.439456222257!2d121.5167573755061!3d25.05309023752232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a96bf975e355%3A0xbf5b1576bad365d1!2zMTAz5Y-w5YyX5biC5aSn5ZCM5Y2A5Y2X5Lqs6KW_6LevNjHomZ8!5e0!3m2!1szh-TW!2stw!4v1736995747031!5m2!1szh-TW!2stw" width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="responsive-map"></iframe>
+  </div>
+</header>
+<div class="mobile-panel" id="mobile-panel">
+  <ul class="m-nav">
+    <li><a class="m-link" href="index.html"><span data-i18n="home">首頁</span></a></li>
+    <li>
+      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-sub"><ul>
+              <li><a href="products.html?filter=Drone"><img src="images/sidebar-drone.png" alt=""><span data-i18n="drone">無人機</span></a></li>
+              <li><a href="products.html?filter=Smart%20Traffic"><img src="images/sidebar-smart-traffic.png" alt=""><span data-i18n="smartTraffic">智慧交通</span></a></li>
+              <li><a href="products.html?filter=Robot"><img src="images/sidebar-robot.png" alt=""><span data-i18n="robotObstacle">機器人避障</span></a></li>
+              <li><a href="products.html?filter=Indoor%20Person"><img src="images/sidebar-indoor-person.png" alt=""><span data-i18n="indoorPerson">室內人員檢測</span></a></li>
+              <li><a href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span></a></li>
+      </ul></div>
+    </li>
+    <li>
+      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-sub"><ul>
+              <li><a href="services.html#services"><span data-i18n="menuSvcAll">服務項目總覽</span></a></li>
+              <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
+              <li><a href="services.html#process"><span data-i18n="menuSvcProcess">合作流程</span></a></li>
+      </ul></div>
+    </li>
+    <li><a class="m-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
+    <li><a class="m-link" href="contact_us.html" aria-current="page"><span data-i18n="contact_us">聯絡我們</span></a></li>
+  </ul>
+  <p class="m-label" data-i18n="langLabel">語言</p>
+  <div class="m-langs">
+        <button type="button" data-lang="zh-TW" aria-checked="false">繁體中文</button>
+        <button type="button" data-lang="zh-CN" aria-checked="false">简体中文</button>
+        <button type="button" data-lang="en-US" aria-checked="false">English</button>
+        <button type="button" data-lang="ja-JP" aria-checked="false">日本語</button>
+  </div>
+  <a class="btn btn-primary" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+</div>
+<main id="main">
+<section class="page-hero page-hero--compact">
+  <span class="glow-2" aria-hidden="true"></span>
+  <div class="ring-deco" aria-hidden="true"><div class="radar"></div><div class="radar-sweep"></div></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">首頁</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-i18n="contact_us">聯絡我們</span></nav>
+    <p class="eyebrow" data-i18n="contact_us" style="margin-top:1.75rem">聯絡我們</p>
+    <h1 data-i18n="contactTitle">告訴我們您的需求</h1>
+    <p class="lead" data-i18n="contactLead">填寫表單，或直接來信、來電，我們會儘快回覆。</p>
+  </div>
 </section>
 
-    <div class="contact-info">
-      <h2>Email：</h2>
-      <p>sales@luxwave.biz</p>
-      <h2>Tel：</h2>
-      <p>+886-909-934-171</p>
+<section class="section section--tight contact-section">
+  <div class="container contact-grid">
+    <aside class="contact-side">
+      <a class="contact-card" href="mailto:sales@luxwave.biz" data-reveal>
+        <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span><small data-i18n="emailUs">寄信給我們</small><b>sales@luxwave.biz</b></span>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="contact-card" href="tel:+886909934171" data-reveal style="--d:.06s">
+        <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <span><small data-i18n="callUs">來電洽詢</small><b>+886-909-934-171</b></span>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <div class="contact-card contact-card--map" data-reveal style="--d:.12s">
+        <div class="map-head">
+          <span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span><small data-i18n="visitUs">公司地址</small><b data-i18n="contactAddress">103022 台北市大同區南京西路61號7樓</b></span>
+        </div>
+        <div class="map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.439456222257!2d121.5167573755061!3d25.05309023752232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a96bf975e355%3A0xbf5b1576bad365d1!2zMTAz5Y-w5YyX5biC5aSn5ZCM5Y2A5Y2X5Lqs6KW_6LevNjHomZ8!5e0!3m2!1szh-TW!2stw!4v1736995747031!5m2!1szh-TW!2stw" title="LuxWave map" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%90%8C%E5%8D%80%E5%8D%97%E4%BA%AC%E8%A5%BF%E8%B7%AF61%E8%99%9F" target="_blank" rel="noopener"><span data-i18n="openMap">在 Google 地圖開啟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </aside>
+
+    <div class="form-card" data-reveal style="--d:.08s">
+      <h2 data-i18n="formTitle">線上諮詢</h2>
+      <p class="form-desc" data-i18n="formDesc">標示 * 的欄位為必填。選擇類別後即可送出。</p>
+      <form id="custom-form">
+        <div class="form-row two">
+          <div class="field">
+            <label for="last-name" class="req" data-i18n="family-name">姓氏</label>
+            <input class="input" type="text" id="last-name" name="last-name" autocomplete="family-name" required>
+          </div>
+          <div class="field">
+            <label for="first-name" class="req" data-i18n="firstName">名字</label>
+            <input class="input" type="text" id="first-name" name="first-name" autocomplete="given-name" required>
+          </div>
+        </div>
+        <div class="form-row field">
+          <label for="email" class="req" data-i18n="email">電子郵件</label>
+          <input class="input" type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-row field">
+          <label for="question" class="req" data-i18n="question">諮詢內容</label>
+          <textarea class="input" id="question" name="question" rows="6" required></textarea>
+        </div>
+        <div class="form-row field">
+          <span class="field-label req" data-i18n="productInterest">感興趣的產品類別</span>
+          <div class="button-group">
+            <button type="button" class="product-button" aria-pressed="false" data-value="無人機" data-i18n="drone">無人機</button>
+            <button type="button" class="product-button" aria-pressed="false" data-value="機器人避障雷達" data-i18n="robotObstacle">機器人避障</button>
+            <button type="button" class="product-button" aria-pressed="false" data-value="智慧交通" data-i18n="smartTraffic">智慧交通</button>
+            <button type="button" class="product-button" aria-pressed="false" data-value="室內人員檢測" data-i18n="indoorPerson">室內人員檢測</button>
+            <button type="button" class="product-button" aria-pressed="false" data-value="系統開發/網站架設" data-i18n="devService">系統開發／網站架設</button>
+          </div>
+        </div>
+        <!-- 選擇類別後才顯示「想要諮詢的產品」與送出按鈕 -->
+        <div class="form-row product-selection" style="display: none;">
+          <label class="field-label" data-i18n="Interestproduct">想要諮詢的產品：</label>
+          <div id="products-container"></div>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary"><span data-i18n="submit">送出</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
+          </div>
+        </div>
+      </form>
+      <p id="response-message" class="form-message" role="status"></p>
+      <div id="loading" class="loading" style="display: none;">
+        <div class="loader"></div>
+        <p data-i18n="loading">提交中，請稍候...</p>
+      </div>
     </div>
-
-
-
-  <div class="form-container">
-    <form id="custom-form">
-      <div class="form-row name-row">
-        <div class="name-group">
-          <label for="family-name" data-i18n="family-name">姓氏：</label>
-          <input type="text" id="last-name" name="last-name" required>
-        </div>
-        <div class="name-group">
-          <label for="first-name" data-i18n="firstName">名字：</label>
-          <input type="text" id="first-name" name="first-name" required>
-        </div>
-      </div>
-  
-      <div class="form-row">
-        <label for="email" data-i18n="email">電子郵件：</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-  
-      <div class="form-row">
-        <label for="question" data-i18n="question">諮詢內容：</label>
-        <textarea id="question" name="question" rows="10" required></textarea>
-      </div>
-  
-      <div class="form-row">
-        <label data-i18n="productInterest">感興趣的產品類別：</label>
-        <div class="button-group">
-          <button type="button" class="product-button" data-value="無人機" data-i18n="drone">無人機</button>
-          <button type="button" class="product-button" data-value="機器人避障雷達" data-i18n="robotObstacle">機器人避障</button>
-          <button type="button" class="product-button" data-value="智慧交通" data-i18n="smartTraffic">智慧交通</button>
-          <button type="button" class="product-button" data-value="室內人員檢測" data-i18n="indoorPerson">室內人員檢測</button>
-          <button type="button" class="product-button" data-value="系統開發/網站架設" data-i18n="devService">系統開發／網站架設</button>
-        </div>
-      </div>
-  
-      <!-- 初始隱藏「想要諮詢的產品」部分 -->
-      <div class="form-row product-selection" style="display: none;">
-        <label data-i18n="Interestproduct">想要諮詢的產品：</label>
-        <div id="products-container"></div>
-        <br></br>
-
-        <div class="form-row">
-          <button type="submit" data-i18n="submit">送出</button>
-        </div>
-      </div>
-    </form>
-    <p id="response-message"></p>
   </div>
-
-  <div id="loading" class="loading" style="display: none;">
-    <div class="loader"></div>
-    <p data-i18n="loading">提交中，請稍候...</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/luxwave-logo.png" alt="LuxWave" width="139" height="30">
+        <p data-i18n="footerTagline">毫米波雷達模組與客製化軟體開發。</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerProducts">產品</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?filter=Drone"><span data-i18n="drone">無人機</span></a></li>
+          <li><a href="products.html?filter=Smart%20Traffic"><span data-i18n="smartTraffic">智慧交通</span></a></li>
+          <li><a href="products.html?filter=Robot"><span data-i18n="robotObstacle">機器人避障</span></a></li>
+          <li><a href="products.html?filter=Indoor%20Person"><span data-i18n="indoorPerson">室內人員檢測</span></a></li>
+          <li><a href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerCompany">公司</h4>
+        <ul class="footer-links">
+          <li><a href="services.html"><span data-i18n="services">開發服務</span></a></li>
+          <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
+          <li><a href="about.html"><span data-i18n="about">關於我們</span></a></li>
+          <li><a href="contact_us.html"><span data-i18n="contact_us">聯絡我們</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerContact">聯絡資訊</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:sales@luxwave.biz">sales@luxwave.biz</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+886909934171">+886-909-934-171</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="contactAddress">103022 台北市大同區南京西路61號7樓</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">LuxWave</div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> <span data-i18n="footerRights">璿機科技有限公司 版權所有</span></p>
+      <button type="button" class="to-top" data-i18n-aria="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
   </div>
+</footer>
+<script src="translations.js"></script>
+<script src="script.js"></script>
+<script>
+  // CSV數據映射配置（與 Google 試算表欄位對應，請勿更改 data-value）
+  const categoryMapping = {
+    '無人機': '無人機避障與防地飛行',
+    '機器人避障雷達': '機器人避障雷達',
+    '智慧交通': '智慧交通雷達',
+    '室內人員檢測': '室內人員檢測雷達'
+  };
+  const languageSelect = document.getElementById('languageSelect');
+  let productsData = [];
 
-  <footer class="site-footer">
-    <p>© 2026 LuxWave. All rights reserved.</p>
-  </footer>
+  function tr(key) {
+    const l = languageSelect.value;
+    return (translations[l] && translations[l][key]) || translations['zh-TW'][key] || '';
+  }
 
-  <script>
-    // CSV數據映射配置
-    const categoryMapping = {
-      '無人機': '無人機避障與防地飛行',
-      '機器人避障雷達': '機器人避障雷達',
-      '智慧交通': '智慧交通雷達',
-      '室內人員檢測': '室內人員檢測雷達'
+  // 加載CSV數據
+  async function loadCSVData() {
+    try {
+      const response = await fetch('Radar_Product_Details-zh-tw.csv');
+      const csvText = await response.text();
+      const rows = csvText.split('\n').filter(row => row.trim() !== '');
+      const headers = rows[0].replace(/^\uFEFF/, '').split(',').map(h => h.trim());
+      productsData = rows.slice(1).map(row => {
+        const values = row.split(',');
+        return headers.reduce((obj, header, index) => {
+          obj[header] = values[index] ? values[index].trim() : '';
+          return obj;
+        }, {});
+      });
+    } catch (error) {
+      console.error('加載CSV失敗:', error);
+    }
+  }
+
+  // 生成產品表格
+  function renderProducts(category) {
+    const container = document.getElementById('products-container');
+    const productLabel = document.querySelector('.product-selection > label');
+    if (!category) { container.innerHTML = ''; return; }
+
+    // 系統開發/網站架設 沒有對應的雷達產品，不顯示產品表格，只留送出按鈕
+    if (category === '系統開發/網站架設') {
+      productLabel.style.display = 'none';
+      container.innerHTML = '';
+      return;
+    }
+    productLabel.style.display = '';
+
+    const appType = categoryMapping[category];
+    const filteredProducts = productsData.filter(p => p.應用 === appType);
+    if (filteredProducts.length === 0) { container.innerHTML = ''; return; }
+
+    container.innerHTML = `
+      <div class="table-wrap">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>${tr('productName')}</th>
+            <th>${tr('size')}</th>
+            <th>${tr('measurementRange')}</th>
+            <th>${tr('frequencyRange')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filteredProducts.map(product => `
+            <tr>
+              <td><label class="check"><input type="checkbox" name="selected-product" value="${product.產品名稱}"><span></span></label></td>
+              <td><b>${product.產品名稱}</b></td>
+              <td>${product.尺寸}</td>
+              <td>${product.測量範圍}</td>
+              <td>${product.頻率範圍}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      </div>
+    `;
+    // 點整列也能勾選
+    container.querySelectorAll('tbody tr').forEach(tr => {
+      tr.addEventListener('click', e => {
+        if (e.target.closest('label')) return;
+        const cb = tr.querySelector('input'); cb.checked = !cb.checked;
+      });
+    });
+  }
+
+  function selectedCategory() {
+    const b = document.querySelector('.product-button.selected');
+    return b ? b.dataset.value : '';
+  }
+
+  // 初始化
+  document.addEventListener('DOMContentLoaded', async () => {
+    await loadCSVData();
+
+    // 綁定產品類別按鈕事件
+    document.querySelectorAll('.product-button').forEach(button => {
+      button.addEventListener('click', function () {
+        document.querySelectorAll('.product-button').forEach(btn => { btn.classList.remove('selected'); btn.setAttribute('aria-pressed', 'false'); });
+        this.classList.add('selected');
+        this.setAttribute('aria-pressed', 'true');
+
+        // 顯示「想要諮詢的產品」部分
+        const productSelection = document.querySelector('.product-selection');
+        productSelection.style.display = 'block';
+        productSelection.classList.add('visible');
+
+        renderProducts(this.dataset.value);
+      });
+    });
+
+    // 語言切換：保留已勾選的產品，重新產生表格
+    languageSelect.addEventListener('change', () => {
+      const checked = Array.from(document.querySelectorAll('input[name="selected-product"]:checked')).map(c => c.value);
+      renderProducts(selectedCategory());
+      document.querySelectorAll('input[name="selected-product"]').forEach(c => { c.checked = checked.includes(c.value); });
+      updateContactPage();
+    });
+  });
+
+  // 更新提交成功或失敗的訊息（其餘文字由 data-i18n 處理）
+  function updateContactPage() {
+    const responseMessage = document.getElementById('response-message');
+    const state = responseMessage.dataset.state;
+    if (state === 'success') responseMessage.textContent = tr('submitSuccess');
+    else if (state === 'fail') responseMessage.textContent = tr('submitFail');
+  }
+
+  // 表單提交處理
+  document.getElementById('custom-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('loading').style.display = 'flex';
+    const responseMessage = document.getElementById('response-message');
+
+    // 收集表單數據
+    const selectedProducts = Array.from(
+      document.querySelectorAll('input[name="selected-product"]:checked')
+    ).map(checkbox => checkbox.value);
+
+    const formData = {
+      lastName: document.getElementById('last-name').value,
+      firstName: document.getElementById('first-name').value,
+      email: document.getElementById('email').value,
+      question: document.getElementById('question').value,
+      productInterest: document.querySelector('.product-button.selected')?.dataset.value || '',
+      selectedProducts: selectedProducts.join(', ')
     };
 
-    let productsData = [];
-
-    // 加載CSV數據
-    async function loadCSVData() {
-      try {
-        const response = await fetch('Radar_Product_Details-zh-tw.csv');
-        const csvText = await response.text();
-        const rows = csvText.split('\n').filter(row => row.trim() !== '');
-        const headers = rows[0].split(',').map(h => h.trim());
-        
-        productsData = rows.slice(1).map(row => {
-          const values = row.split(',');
-          return headers.reduce((obj, header, index) => {
-            obj[header] = values[index] ? values[index].trim() : '';
-            return obj;
-          }, {});
-        });
-      } catch (error) {
-        console.error('加載CSV失敗:', error);
+    // 提交到Google Sheet
+    fetch('https://script.google.com/macros/s/AKfycbzLQ1JBoZNCzBzw93F2rBrMQP7IgI4mLly9YbIWJ6_RgRhdZDnM4_Kk-k7ShBbVqMPm/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(formData),
+      headers: {
+        'Content-Type': 'application/json'
       }
-    }
-
-    // 生成產品表格
-    function renderProducts(category) {
-      const container = document.getElementById('products-container');
-      const productLabel = document.querySelector('.product-selection > label');
-
-      // 系統開發/網站架設 沒有對應的雷達產品，不顯示產品表格，只留送出按鈕
-      if (category === '系統開發/網站架設') {
-        productLabel.style.display = 'none';
-        container.innerHTML = '';
-        return;
-      }
-      productLabel.style.display = '';
-
-      const appType = categoryMapping[category];
-      const filteredProducts = productsData.filter(p => p.應用 === appType);
-      if (languageSelect.value === 'zh-TW') {
-        productname = '產品名稱';
-        size = '尺寸';
-        measurement = '測量範圍';
-        frequency = '頻率範圍';
-      }
-      else if (languageSelect.value === 'zh-CN') {
-        productname = '产品名称';
-        size = '尺寸';
-        measurement = '测量范围';
-        frequency = '频率范围';
-      }
-      else if (languageSelect.value === 'en-US') {
-        productname = 'Product Name';
-        size = 'Size';
-        measurement = 'Measurement Range';
-        frequency = 'Frequency Range';
-      }
-      else if (languageSelect.value === 'ja-JP') {
-        productname = '製品名';
-        size = 'サイズ';
-        measurement = '測定範囲';
-        frequency = '周波数範囲';
-      }
-      else {
-        productname = '產品名稱';
-        size = '尺寸';
-        measurement = '測量範圍';
-        frequency = '頻率範圍';
-      }
-
-      if (filteredProducts.length === 0) {
-        container.innerHTML = '<p>暫無相關產品</p>';
-        return;
-      }
-
-
-      
-
-      const tableHTML = `
-        <table class="product-table">
-          <thead>
-            <tr>
-              <th></th>
-              <th>${productname}</th>
-              <th>${size}</th>
-              <th>${measurement}</th>
-              <th>${frequency}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filteredProducts.map(product => `
-              <tr>
-                <td><input type="checkbox" name="selected-product" value="${product.產品名稱}"></td>
-                <td>${product.產品名稱}</td>
-                <td>${product.尺寸}</td>
-                <td>${product.測量範圍}</td>
-                <td>${product.頻率範圍}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-
-      container.innerHTML = tableHTML;
-    }
-
-    // 初始化
-    document.addEventListener('DOMContentLoaded', async () => {
-      await loadCSVData();
-
-      // 綁定產品類別按鈕事件
-      document.querySelectorAll('.product-button').forEach(button => {
-        button.addEventListener('click', function () {
-          // 移除其他按鈕的選中狀態
-          document.querySelectorAll('.product-button').forEach(btn => btn.classList.remove('selected'));
-          this.classList.add('selected');
-
-          // 顯示「想要諮詢的產品」部分
-          const productSelection = document.querySelector('.product-selection');
-          productSelection.style.display = 'block';
-          productSelection.classList.add('visible');
-
-          // 渲染產品表格
-          renderProducts(this.dataset.value);
-        });
+    })
+    .then(() => {
+      document.getElementById('loading').style.display = 'none';
+      responseMessage.dataset.state = 'success';
+      responseMessage.className = 'form-message is-success';
+      responseMessage.textContent = tr('submitSuccess');
+      this.reset();
+      document.querySelectorAll('.product-button, input[type="checkbox"]').forEach(el => {
+        el.classList.remove('selected');
+        el.checked = false;
       });
-
-      // 語言切換功能
-      const languageSelect = document.getElementById('languageSelect');
-      languageSelect.addEventListener('change', (e) => {
-        const selectedLanguage = e.target.value;
-        updateContactPage(selectedLanguage);
-        renderProducts(this.dataset.value);
-
-      });
-
-      // 初始載入時更新頁面
-      updateContactPage(languageSelect.value);
-      
+      document.getElementById('products-container').innerHTML = '';
+    })
+    .catch(error => {
+      document.getElementById('loading').style.display = 'none';
+      responseMessage.dataset.state = 'fail';
+      responseMessage.className = 'form-message is-fail';
+      responseMessage.textContent = tr('submitFail');
+      console.error('提交錯誤:', error);
     });
-
-    // 更新聯絡我們頁面的內容
-    function updateContactPage(language) {
-      const translationsForLanguage = translations[language];
-
-      // 更新表單標籤
-      document.querySelector('label[for="last-name"]').textContent = translationsForLanguage.lastName + "：";
-      document.querySelector('label[for="first-name"]').textContent = translationsForLanguage.firstName + "：";
-      document.querySelector('label[for="email"]').textContent = translationsForLanguage.email + "：";
-      document.querySelector('label[for="question"]').textContent = translationsForLanguage.question + "：";
-      document.querySelector('.form-row label').textContent = translationsForLanguage.productInterest + "：";
-
-      // 更新產品按鈕
-      document.querySelectorAll('.product-button').forEach((button, index) => {
-        const productTypes = [translationsForLanguage.drone, translationsForLanguage.robotObstacle, translationsForLanguage.smartTraffic, translationsForLanguage.indoorPerson, translationsForLanguage.devService];
-        button.textContent = productTypes[index];
-      });
-
-      // 更新提交按鈕
-      document.querySelector('button[type="submit"]').textContent = translationsForLanguage.submit;
-
-      // 更新加載動畫的文字
-      document.querySelector('.loading p').textContent = translationsForLanguage.loading;
-
-      // 更新提交成功或失敗的訊息
-      const responseMessage = document.getElementById('response-message');
-      if (responseMessage.textContent.includes('成功')) {
-        responseMessage.textContent = translationsForLanguage.submitSuccess;
-      } else if (responseMessage.textContent.includes('失敗')) {
-        responseMessage.textContent = translationsForLanguage.submitFail;
-      }
-    }
-
-    // 表單提交處理
-    document.getElementById('custom-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      document.getElementById('loading').style.display = 'block';
-
-      // 收集表單數據
-      const selectedProducts = Array.from(
-        document.querySelectorAll('input[name="selected-product"]:checked')
-      ).map(checkbox => checkbox.value);
-
-      const formData = {
-        lastName: document.getElementById('last-name').value,
-        firstName: document.getElementById('first-name').value,
-        email: document.getElementById('email').value,
-        question: document.getElementById('question').value,
-        productInterest: document.querySelector('.product-button.selected')?.dataset.value || '',
-        selectedProducts: selectedProducts.join(', ')
-      };
-
-      // 提交到Google Sheet
-      fetch('https://script.google.com/macros/s/AKfycbzLQ1JBoZNCzBzw93F2rBrMQP7IgI4mLly9YbIWJ6_RgRhdZDnM4_Kk-k7ShBbVqMPm/exec', {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(formData),
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      })
-      .then(() => {
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('response-message').textContent = translations[languageSelect.value].submitSuccess;
-        this.reset();
-        document.querySelectorAll('.product-button, input[type="checkbox"]').forEach(el => {
-          el.classList.remove('selected');
-          el.checked = false;
-        });
-        document.getElementById('products-container').innerHTML = '';
-      })
-      .catch(error => {
-        document.getElementById('loading').style.display = 'none';
-        document.getElementById('response-message').textContent = translations[languageSelect.value].submitFail;
-        console.error('提交錯誤:', error);
-      });
-    });
-  </script>
-  <script src="translations.js"></script>
-  <script src="script.js"></script>
+  });
+</script>
 </body>
 </html>
