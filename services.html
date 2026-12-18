@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxWave 璿機科技｜系統開發與網站架設</title>
+  <meta name="description" content="璿機科技有限公司承接系統開發、網站架設、流程自動化與 AI 應用整合。"/>
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-header,
+    .svc-hero,
+    .svc-section,
+    .svc-cta,
+    .site-footer {
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .site-header { animation-delay: 0.2s; }
+    .svc-hero { animation-delay: 0.4s; }
+    .svc-section:nth-of-type(2) { animation-delay: 0.6s; }
+    .svc-section:nth-of-type(3) { animation-delay: 0.8s; }
+    .svc-section:nth-of-type(4) { animation-delay: 1s; }
+    .svc-section:nth-of-type(5) { animation-delay: 1.1s; }
+    .svc-cta { animation-delay: 1.2s; }
+    .site-footer { animation-delay: 1.2s; }
+
+    .services-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Hero */
+    .svc-hero {
+      background: linear-gradient(135deg, var(--main-color), var(--gradient-start) 60%, var(--gradient-end));
+      color: #fff;
+      border-radius: 15px;
+      padding: 3rem 2rem;
+      margin: 1rem 0 2.5rem;
+      text-align: center;
+    }
+    .svc-eyebrow {
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+    .svc-hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .svc-hero p {
+      max-width: 760px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+    .svc-btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--main-color);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .svc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 區塊 */
+    .svc-section { margin-bottom: 3rem; }
+    .svc-section > h2 {
+      font-size: 1.8rem;
+      color: var(--main-color);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .svc-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .svc-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .svc-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-3px);
+    }
+    .svc-card h3 {
+      color: var(--main-color);
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+    .svc-card p { color: #475569; line-height: 1.7; }
+    .svc-card.service { border-top: 4px solid var(--accent-color); }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .case-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .case-client {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .case-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      color: var(--accent-color);
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .case-link:hover { text-decoration: underline; }
+
+    /* 技術標籤 */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      list-style: none;
+      margin-top: 1.25rem;
+    }
+    .tech-tags li {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      color: #334155;
+    }
+
+    /* 合作流程 */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      list-style: none;
+      margin-top: 1.25rem;
+      counter-reset: step;
+    }
+    .process li {
+      background: rgb(245, 248, 255);
+      border-radius: 12px;
+      padding: 1.25rem;
+      counter-increment: step;
+    }
+    .process li::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--main-color);
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 0.6rem;
+    }
+    .process h3 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--main-color); }
+    .process p { color: #475569; font-size: 0.95rem; }
+
+    /* CTA */
+    .svc-cta {
+      text-align: center;
+      background: rgb(245, 248, 255);
+      border-radius: 15px;
+      padding: 2.5rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .svc-cta h2 { color: var(--main-color); margin-bottom: 0.5rem; }
+    .svc-cta p { margin-bottom: 1.25rem; color: #475569; }
+    .svc-cta .svc-btn { background: var(--main-color); color: #fff; }
+
+    @media screen and (max-width: 600px) {
+      .svc-hero { padding: 2rem 1.25rem; }
+      .svc-hero h2 { font-size: 1.6rem; }
+      .svc-section > h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo-area">
+      <a href="index.html">
+        <img src="images/luxwave-logo.png" alt="LuxWave Logo" class="logo" />
+      </a>
+      <h1 class="site-title" data-i18n="siteTitle">LuxWave 璿機科技</h1>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="gradient-btn" data-i18n="products">產品介紹</a></li>
+        <li><a href="services.html" class="gradient-btn active" data-i18n="services">開發服務</a></li>
+        <li><a href="about.html" class="gradient-btn" data-i18n="about">關於我們</a></li>
+        <li><a href="contact_us.html" class="gradient-btn" data-i18n="contact_us">聯絡我們</a></li>
+      </ul>
+    </nav>
+    <div class="language-switch">
+      <label data-i18n="languageSwitch">Language</label>
+      <select id="languageSelect">
+        <option value="zh-TW">繁體中文</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="en-US">English</option>
+        <option value="ja-JP">日本語</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="services-page">
+    <section class="svc-hero">
+      <p class="svc-eyebrow" data-i18n="svcHeroEyebrow">璿機科技有限公司</p>
+      <h2 data-i18n="svcHeroTitle">系統開發與網站架設</h2>
+      <p data-i18n="svcHeroDesc">除了毫米波雷達產品，璿機科技也承接客製化軟體開發。從需求訪談、系統規劃到上線維運，我們協助企業、公協會與公部門單位，把繁瑣的人工流程自動化，並建置安全、好用的網站與管理後台。</p>
+      <a href="contact_us.html" class="svc-btn" data-i18n="svcHeroBtn">聯絡我們討論需求</a>
+    </section>
+
+    <section class="svc-section" id="services">
+      <h2 data-i18n="svcServicesTitle">服務項目</h2>
+      <div class="svc-grid">
+        <div class="svc-card service">
+          <h3 data-i18n="svcS1Title">系統開發</h3>
+          <p data-i18n="svcS1Desc">管理後台、資料庫與多角色權限系統，依實際作業流程客製，支援檔案上傳、線上審核與統計報表。</p>
+        </div>
+        <div class="svc-card service">
+          <h3 data-i18n="svcS2Title">網站架設</h3>
+          <p data-i18n="svcS2Desc">企業官網、形象網站與多語系網站，響應式設計，手機與電腦都好用；可依需求符合資安規範與無障礙網站規範。</p>
+        </div>
+        <div class="svc-card service">
+          <h3 data-i18n="svcS3Title">流程自動化與資料蒐集</h3>
+          <p data-i18n="svcS3Desc">以 Python、Google Apps Script 與 GitHub Actions 建置排程任務，自動蒐集、比對與彙整資料，減少重複的人工作業。</p>
+        </div>
+        <div class="svc-card service">
+          <h3 data-i18n="svcS4Title">AI 應用整合</h3>
+          <p data-i18n="svcS4Desc">導入 OCR 文件辨識、語音辨識與大型語言模型（LLM），可選擇在本地端運算，兼顧效能與資料隱私。</p>
+        </div>
+        <div class="svc-card service">
+          <h3 data-i18n="svcS5Title">App 與瀏覽器擴充功能</h3>
+          <p data-i18n="svcS5Desc">iOS App 與 Chrome 擴充功能開發，結合地圖、即時資料與 AI，打造貼近實際使用情境的工具。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-section" id="cases">
+      <h2 data-i18n="svcCasesTitle">實績案例</h2>
+      <p class="svc-note" data-i18n="svcCasesNote">部分案例依委託單位要求不公開名稱。</p>
+      <div class="svc-grid">
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC1Tag">網站架設</span>
+            <span class="case-client" data-i18n="svcC1Client">榮炭科技股份有限公司</span>
+          </div>
+          <h3 data-i18n="svcC1Title">企業官網設計</h3>
+          <p data-i18n="svcC1Desc">為鋰電池負極材料製造商設計企業官網。首頁採單頁式版面，依序呈現公司簡介、產品與服務、亮點績效數據與台灣及國際合作夥伴；網站提供繁體中文、簡體中文、英文與日文四種語言，並支援手機瀏覽。</p>
+          <a class="case-link" href="https://www.lttech.com.tw/" target="_blank" rel="noopener"><span data-i18n="svcC1Link">前往網站</span> ↗</a>
+        </article>
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC2Tag">流程自動化</span>
+            <span class="case-client" data-i18n="svcC2Client">某產業公會</span>
+          </div>
+          <h3 data-i18n="svcC2Title">App 資安標章申請流程自動化</h3>
+          <p data-i18n="svcC2Desc">為行動應用程式資安標章業務建置一系列自動化工具：每日檢查 iOS 與 Android 雙平台的上架版本、比對申請廠商的官網資訊、以 OCR 檢查申請文件上的簽章、統計審查人員的工作量，並每日自動彙整產業新聞。原本要人工逐筆查核的工作，改由排程程式每天完成。</p>
+        </article>
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC3Tag">系統開發・網站架設</span>
+            <span class="case-client" data-i18n="svcC3Client">某委託機構</span>
+          </div>
+          <h3 data-i18n="svcC3Title">公開網站與報告審查後台</h3>
+          <p data-i18n="svcC3Desc">建置對外公開網站（最新消息、單位介紹）與登入制管理後台。後台分為管理員、審查委員與實驗室三種角色：實驗室線上上傳報告，審查委員線上審查並回覆結果，管理員維護網站內容。系統依委託單位要求，符合台灣資安規範與無障礙網站規範。</p>
+        </article>
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC4Tag">iOS App</span>
+            <span class="case-client" data-i18n="svcC4Client">自有產品</span>
+          </div>
+          <h3 data-i18n="svcC4Title">搭車通：大眾運輸地圖 App</h3>
+          <p data-i18n="svcC4Desc">在 Apple Maps 上繪製鐵路與大眾運輸路線的 iOS App。我們整合多個國家的鐵路路線與車站資料，經過座標整理、來源比對與驗證後匯入，讓使用者直接在地圖上查看路線與車站。</p>
+        </article>
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC5Tag">Chrome 擴充功能・AI</span>
+            <span class="case-client" data-i18n="svcC5Client">自有產品</span>
+          </div>
+          <h3 data-i18n="svcC5Title">即時翻譯：YouTube 即時字幕與網頁翻譯</h3>
+          <p data-i18n="svcC5Desc">Chrome 擴充功能，在使用者自己的電腦上執行語音辨識，為 YouTube 影片產生即時中文字幕，也能把整個網頁翻譯成繁體中文。翻譯引擎預設使用本地端 LLM，也可切換為線上 API。</p>
+        </article>
+        <article class="svc-card">
+          <div class="case-meta">
+            <span class="case-tag" data-i18n="svcC6Tag">資料分析</span>
+            <span class="case-client" data-i18n="svcC6Client">自主研發</span>
+          </div>
+          <h3 data-i18n="svcC6Title">公車到站時間預測</h3>
+          <p data-i18n="svcC6Desc">以台北市與新北市公車的公開營運資料為基礎，分析車輛行駛與停靠紀錄，研究如何提升公車到站時間預測的準確度。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="svc-section" id="tech">
+      <h2 data-i18n="svcTechTitle">技術能力</h2>
+      <ul class="tech-tags">
+        <li>Python</li>
+        <li data-i18n="svcTech1">網頁爬蟲</li>
+        <li>Google Apps Script</li>
+        <li>GitHub Actions</li>
+        <li>HTML / CSS / JavaScript</li>
+        <li data-i18n="svcTech6">無障礙網站</li>
+        <li>iOS</li>
+        <li>Chrome Extension</li>
+        <li data-i18n="svcTech2">OCR 文件辨識</li>
+        <li data-i18n="svcTech3">語音辨識</li>
+        <li data-i18n="svcTech4">本地 LLM 推論</li>
+        <li data-i18n="svcTech5">AI 工具整合</li>
+      </ul>
+    </section>
+
+    <section class="svc-section" id="process">
+      <h2 data-i18n="svcProcessTitle">合作流程</h2>
+      <ol class="process">
+        <li><h3 data-i18n="svcP1Title">需求訪談</h3><p data-i18n="svcP1Desc">了解現行作業流程與痛點，確認目標與範圍。</p></li>
+        <li><h3 data-i18n="svcP2Title">規劃與報價</h3><p data-i18n="svcP2Desc">提出系統架構、功能清單與時程。</p></li>
+        <li><h3 data-i18n="svcP3Title">開發與測試</h3><p data-i18n="svcP3Desc">分階段交付，每一步都與您確認。</p></li>
+        <li><h3 data-i18n="svcP4Title">驗收交付</h3><p data-i18n="svcP4Desc">提供操作說明與結案文件。</p></li>
+        <li><h3 data-i18n="svcP5Title">維運支援</h3><p data-i18n="svcP5Desc">上線後的問題處理與功能調整。</p></li>
+      </ol>
+    </section>
+
+    <section class="svc-cta">
+      <h2 data-i18n="svcCtaTitle">有系統開發或網站架設的需求嗎？</h2>
+      <p data-i18n="svcCtaDesc">歡迎告訴我們您的需求，我們會儘快與您聯繫。</p>
+      <a href="contact_us.html" class="svc-btn" data-i18n="svcCtaBtn">聯絡我們</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 LuxWave. All rights reserved.</p>
+  </footer>
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
