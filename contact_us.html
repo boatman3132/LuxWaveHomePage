@@ -339,6 +339,7 @@ body {
           <button type="button" class="product-button" data-value="機器人避障雷達" data-i18n="robotObstacle">機器人避障</button>
           <button type="button" class="product-button" data-value="智慧交通" data-i18n="smartTraffic">智慧交通</button>
           <button type="button" class="product-button" data-value="室內人員檢測" data-i18n="indoorPerson">室內人員檢測</button>
+          <button type="button" class="product-button" data-value="系統開發/網站架設" data-i18n="devService">系統開發／網站架設</button>
         </div>
       </div>
   
@@ -399,6 +400,16 @@ body {
     // 生成產品表格
     function renderProducts(category) {
       const container = document.getElementById('products-container');
+      const productLabel = document.querySelector('.product-selection > label');
+
+      // 系統開發/網站架設 沒有對應的雷達產品，不顯示產品表格，只留送出按鈕
+      if (category === '系統開發/網站架設') {
+        productLabel.style.display = 'none';
+        container.innerHTML = '';
+        return;
+      }
+      productLabel.style.display = '';
+
       const appType = categoryMapping[category];
       const filteredProducts = productsData.filter(p => p.應用 === appType);
       if (languageSelect.value === 'zh-TW') {
@@ -516,7 +527,7 @@ body {
 
       // 更新產品按鈕
       document.querySelectorAll('.product-button').forEach((button, index) => {
-        const productTypes = [translationsForLanguage.drone, translationsForLanguage.robotObstacle, translationsForLanguage.smartTraffic, translationsForLanguage.indoorPerson];
+        const productTypes = [translationsForLanguage.drone, translationsForLanguage.robotObstacle, translationsForLanguage.smartTraffic, translationsForLanguage.indoorPerson, translationsForLanguage.devService];
         button.textContent = productTypes[index];
       });
 
