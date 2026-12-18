@@ -172,11 +172,55 @@
     });
   }
 
+  function initTabs() {
+    document.querySelectorAll("[data-tabs]").forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      var ink = root.querySelector(".sh-ink");
+      function moveInk() {
+        var cur = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
+        if (!ink || !cur) return;
+        ink.style.width = cur.offsetWidth + "px";
+        ink.style.transform = "translateX(" + cur.offsetLeft + "px)";
+      }
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = i === j;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        moveInk();
+        var list = tabs[i].parentNode;
+        if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: "smooth" });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { select(i); });
+        t.addEventListener("keydown", function (e) {
+          var n = tabs.length, k = e.key;
+          if (k === "ArrowRight" || k === "ArrowLeft" || k === "Home" || k === "End") {
+            e.preventDefault();
+            var to = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i - 1 + n) % n : k === "Home" ? 0 : n - 1;
+            select(to, true);
+          }
+        });
+      });
+      moveInk();
+      window.addEventListener("resize", moveInk);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+      var sel = document.getElementById("languageSelect");
+      if (sel) sel.addEventListener("change", function () { setTimeout(moveInk, 30); });
+      document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(moveInk, 30); }); });
+    });
+  }
+
   function init() {
     initLanguage();
     initDropdowns();
     initMobileMenu();
     initScroll();
+    initTabs();
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

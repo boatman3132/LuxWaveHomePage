@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="homeTitleTag">LuxWave 璿機科技｜毫米波雷達模組與系統開發</title>
-  <meta name="description" content="璿機科技提供 60 GHz 與 77 GHz 毫米波雷達模組，應用於無人機、智慧交通、機器人與室內人員偵測；同時承接系統開發、網站架設與流程自動化，把技術落實在每天的工作裡。">
+  <title data-i18n="homeTitleTag">LuxWave 璿機科技｜系統開發、網站架設與毫米波雷達</title>
+  <meta name="description" content="璿機科技承接管理後台、企業官網、流程自動化與 AI 應用整合。從需求訪談、畫面設計到上線維運都由我們負責，減少重複的人工作業。">
   <meta name="theme-color" content="#040816">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261218b">
+  <link rel="stylesheet" href="style.css?v=20261218c">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要內容</a>
@@ -26,6 +26,23 @@
     <nav class="main-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page"><span data-i18n="home">首頁</span></a></li>
+        <li class="nav-item has-dd">
+          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dropdown dropdown--list">
+            <a class="dd-item" href="services.html#services">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcAll">服務項目總覽</span><span class="dd-desc" data-i18n="menuSvcAllDesc">系統、網站、自動化、AI 與 App</span></span>
+            </a>
+            <a class="dd-item" href="services.html#cases">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcCases">實績案例</span><span class="dd-desc" data-i18n="menuSvcCasesDesc">企業官網、自動化與審查後台</span></span>
+            </a>
+            <a class="dd-item" href="services.html#process">
+              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+              <span><span class="dd-title" data-i18n="menuSvcProcess">合作流程</span><span class="dd-desc" data-i18n="menuSvcProcessDesc">從需求訪談到上線維運</span></span>
+            </a>
+          </div>
+        </li>
         <li class="nav-item has-dd">
           <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dropdown dropdown--mega">
@@ -56,23 +73,6 @@
             <div class="dd-foot"><span data-i18n="navAllProductsDesc">15 款模組，依應用篩選與比較</span><a class="link-arrow" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
           </div>
         </li>
-        <li class="nav-item has-dd">
-          <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dropdown dropdown--list">
-            <a class="dd-item" href="services.html#services">
-              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-              <span><span class="dd-title" data-i18n="menuSvcAll">服務項目總覽</span><span class="dd-desc" data-i18n="menuSvcAllDesc">系統、網站、自動化、AI 與 App</span></span>
-            </a>
-            <a class="dd-item" href="services.html#cases">
-              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-              <span><span class="dd-title" data-i18n="menuSvcCases">實績案例</span><span class="dd-desc" data-i18n="menuSvcCasesDesc">企業官網、自動化與審查後台</span></span>
-            </a>
-            <a class="dd-item" href="services.html#process">
-              <span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
-              <span><span class="dd-title" data-i18n="menuSvcProcess">合作流程</span><span class="dd-desc" data-i18n="menuSvcProcessDesc">從需求訪談到上線維運</span></span>
-            </a>
-          </div>
-        </li>
         <li class="nav-item"><a class="nav-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
       </ul>
     </nav>
@@ -101,6 +101,14 @@
   <ul class="m-nav">
     <li><a class="m-link" href="index.html" aria-current="page"><span data-i18n="home">首頁</span></a></li>
     <li>
+      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-sub"><ul>
+              <li><a href="services.html#services"><span data-i18n="menuSvcAll">服務項目總覽</span></a></li>
+              <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
+              <li><a href="services.html#process"><span data-i18n="menuSvcProcess">合作流程</span></a></li>
+      </ul></div>
+    </li>
+    <li>
       <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="products">產品介紹</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="m-sub"><ul>
               <li><a href="products.html?filter=Drone"><img src="images/sidebar-drone.png" alt=""><span data-i18n="drone">無人機</span></a></li>
@@ -108,14 +116,6 @@
               <li><a href="products.html?filter=Robot"><img src="images/sidebar-robot.png" alt=""><span data-i18n="robotObstacle">機器人避障</span></a></li>
               <li><a href="products.html?filter=Indoor%20Person"><img src="images/sidebar-indoor-person.png" alt=""><span data-i18n="indoorPerson">室內人員檢測</span></a></li>
               <li><a href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span></a></li>
-      </ul></div>
-    </li>
-    <li>
-      <button type="button" class="m-acc" aria-expanded="false"><span data-i18n="services">開發服務</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="m-sub"><ul>
-              <li><a href="services.html#services"><span data-i18n="menuSvcAll">服務項目總覽</span></a></li>
-              <li><a href="services.html#cases"><span data-i18n="menuSvcCases">實績案例</span></a></li>
-              <li><a href="services.html#process"><span data-i18n="menuSvcProcess">合作流程</span></a></li>
       </ul></div>
     </li>
     <li><a class="m-link" href="about.html"><span data-i18n="about">關於我們</span></a></li>
@@ -131,169 +131,205 @@
   <a class="btn btn-primary" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
 </div>
 <main id="main">
-<section class="hero">
+<section class="hero hero--dev">
   <span class="glow-2" aria-hidden="true"></span>
   <div class="container hero-grid">
-    <div>
-      <span class="chip" data-reveal><span class="dot"></span><span data-i18n="homeChip">毫米波雷達 × 軟體開發</span></span>
-      <h1 data-reveal style="--d:.08s"><span class="line" data-i18n="homeTitle1">讓感測與系統，</span><span class="line grad-text" data-i18n="homeTitle2">看得更遠、做得更準。</span></h1>
-      <p class="hero-lead" data-i18n="homeLead" data-reveal style="--d:.16s">璿機科技提供 60 GHz 與 77 GHz 毫米波雷達模組，應用於無人機、智慧交通、機器人與室內人員偵測；同時承接系統開發、網站架設與流程自動化，把技術落實在每天的工作裡。</p>
+    <div class="hero-copy">
+      <span class="chip" data-reveal><span class="dot"></span><span data-i18n="homeChip">系統開發 · 網站架設 · 流程自動化</span></span>
+      <h1 data-reveal style="--d:.08s"><span class="line" data-i18n="homeTitle1">把繁瑣的人工流程，</span><span class="line grad-text" data-i18n="homeTitle2">變成好用的系統。</span></h1>
+      <p class="hero-lead" data-i18n="homeLead" data-reveal style="--d:.16s">璿機科技承接管理後台、企業官網、流程自動化與 AI 應用整合。從需求訪談、畫面設計到上線維運都由我們負責，減少重複的人工作業。</p>
       <div class="hero-actions" data-reveal style="--d:.24s">
-        <a class="btn btn-primary" href="products.html"><span data-i18n="homeBtnProducts">探索雷達產品</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
-        <a class="btn btn-ghost" href="services.html"><span data-i18n="homeBtnServices">了解開發服務</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+        <a class="btn btn-primary" href="contact_us.html"><span data-i18n="svcHeroBtn">聯絡我們討論需求</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+        <a class="btn btn-ghost" href="services.html#cases"><span data-i18n="heroBtnCases">看實績案例</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
       </div>
     </div>
-    <div class="radar-wrap" data-reveal style="--d:.2s" aria-hidden="true">
-      <div class="radar-outer"></div>
-      <div class="radar"></div>
-      <div class="radar-sweep"></div>
-      <span class="blip" style="left:68%;top:26%;animation-delay:-.6s"></span>
-      <span class="blip" style="left:30%;top:36%;animation-delay:-3.8s"></span>
-      <span class="blip" style="left:74%;top:66%;animation-delay:-1.9s"></span>
-      <span class="blip" style="left:38%;top:74%;animation-delay:-3.0s"></span>
-      <div class="radar-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg></div>
-      <div class="float-card fc-1"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a16 16 0 0 1 16-16"/><path d="M8 20a12 12 0 0 1 12-12"/><path d="M12 20a8 8 0 0 1 8-8"/><circle cx="4" cy="20" r="1.5" fill="currentColor"/></svg></span><div><b>500 m</b><small data-i18n="fcRange">最遠偵測距離</small></div></div>
-      <div class="float-card fc-2"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div><b>0.02 m</b><small data-i18n="fcAccuracy">距離精度</small></div></div>
-      <div class="float-card fc-3"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0 2 3 2 3"/></svg></span><div><b>60 / 77 GHz</b><small data-i18n="fcBands">雙頻段可選</small></div></div>
+    <div class="hero-stage" data-reveal style="--d:.2s">
+      <div class="hero-dash"><div class="mock-win ">
+  <div class="mw-bar"><i></i><i></i><i></i><span class="mw-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>admin.example.com</span></div>
+  <div class="mw-body"><div class="dash dash--kb">
+    <aside class="dash-side"><span class="dash-logo"></span><ul><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="mkNav1">總覽</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-i18n="mkNav2">報告</span></li><li class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.5 3 3 5-6"/></svg><span data-i18n="mkNav3">審查</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span data-i18n="mkNav4">帳號</span></li></ul></aside>
+    <div class="dash-main">
+      <div class="dash-top"><b data-i18n="mkNav3">審查</b><span class="dash-user"><span class="pill" data-i18n="mkRoleAdmin">管理員</span><span class="ava"></span></span></div>
+      <div class="kb"><div class="kb-col"><div class="kb-head"><span class="st st-amber" data-i18n="mkKpi1">待審查</span><span class="kb-cnt">3</span></div><div class="kb-card "><span class="mono kb-id">RPT-0415</span><i class="kb-l" style="width:82%"></i><i class="kb-l" style="width:54%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i></span><span class="muted">12/17</span></div></div><div class="kb-card "><span class="mono kb-id">RPT-0414</span><i class="kb-l" style="width:70%"></i><i class="kb-l" style="width:40%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i><i class="a1"></i></span><span class="muted">12/17</span></div></div></div><div class="kb-col"><div class="kb-head"><span class="st st-blue" data-i18n="mkSt1">審查中</span><span class="kb-cnt">2</span></div><div class="kb-card kb-card--active"><span class="mono kb-id">RPT-0412</span><i class="kb-l" style="width:76%"></i><i class="kb-l" style="width:58%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i><i class="a1"></i></span><span class="muted">12/16</span></div></div><div class="kb-card "><span class="mono kb-id">RPT-0410</span><i class="kb-l" style="width:64%"></i><i class="kb-l" style="width:46%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i></span><span class="muted">12/15</span></div></div></div><div class="kb-col"><div class="kb-head"><span class="st st-green" data-i18n="mkSt2">已通過</span><span class="kb-cnt">48</span></div><div class="kb-card kb-card--done"><span class="mono kb-id">RPT-0409</span><i class="kb-l" style="width:72%"></i><i class="kb-l" style="width:50%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i></span><span class="muted">12/15</span></div></div><div class="kb-card kb-card--done"><span class="mono kb-id">RPT-0405</span><i class="kb-l" style="width:60%"></i><i class="kb-l" style="width:38%"></i><div class="kb-foot"><span class="kb-avs"><i class="a0"></i></span><span class="muted">12/14</span></div></div></div></div>
     </div>
-  </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
-</section>
-
-<section class="stats">
-  <div class="container">
-    <div class="stats-card" data-reveal>
-      <div class="stat"><div class="stat-num">15</div><div class="stat-label" data-i18n="statModels">款雷達模組型號</div></div>
-      <div class="stat"><div class="stat-num">500<em>m</em></div><div class="stat-label" data-i18n="statRange">最遠偵測距離（I500）</div></div>
-      <div class="stat"><div class="stat-num">0.02<em>m</em></div><div class="stat-label" data-i18n="statAccuracy">最佳距離精度</div></div>
-      <div class="stat"><div class="stat-num">±60<em>°</em></div><div class="stat-label" data-i18n="statFov">水平視場角（全系列）</div></div>
+  </div></div>
+</div></div>
+      <div class="float-card hc-1"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>08:00</b><small data-i18n="fcSchedule">每日自動執行</small></div></div>
+      <div class="float-card hc-2"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span><div><b data-i18n="fcRolesB">3 種角色</b><small data-i18n="fcRoles">依角色分權限</small></div></div>
+      <div class="float-card hc-3"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><b data-i18n="fcLangsB">4 種語言</b><small data-i18n="fcLangs">多語系網站</small></div></div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="svc-strip-wrap">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow" data-i18n="homeLinesEyebrow">我們做什麼</p>
-      <h2 data-i18n="homeLinesTitle">從感測硬體到軟體系統</h2>
-      <p data-i18n="homeLinesDesc">兩條產品線，同一個目標：讓機器與組織更準確地掌握現場狀況。</p>
+    <nav class="svc-strip" data-reveal aria-label="開發服務">
+      <a class="ss-item" href="services.html#services">
+        <span class="ss-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="ss-txt"><b data-i18n="svcS1Title">系統開發</b><small data-i18n="ssD1">多角色權限、線上審核</small></span>
+      </a>
+      <a class="ss-item" href="services.html#services">
+        <span class="ss-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span class="ss-txt"><b data-i18n="svcS2Title">網站架設</b><small data-i18n="ssD2">官網、多語系、響應式</small></span>
+      </a>
+      <a class="ss-item" href="services.html#services">
+        <span class="ss-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+        <span class="ss-txt"><b data-i18n="svcS3Title">流程自動化與資料蒐集</b><small data-i18n="ssD3">排程、爬蟲、資料比對</small></span>
+      </a>
+      <a class="ss-item" href="services.html#services">
+        <span class="ss-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span>
+        <span class="ss-txt"><b data-i18n="svcS4Title">AI 應用整合</b><small data-i18n="ssD4">OCR、語音辨識、LLM</small></span>
+      </a>
+      <a class="ss-item" href="services.html#services">
+        <span class="ss-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <span class="ss-txt"><b data-i18n="svcS5Title">App 與瀏覽器擴充功能</b><small data-i18n="ssD5">iOS App、Chrome 擴充</small></span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--white showcase" id="showcase">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow" data-i18n="shEyebrow">做出來的樣子</p>
+      <h2 data-i18n="shTitle">先看看完成後會長什麼樣子</h2>
+      <p data-i18n="shDesc">以下是使用虛構資料的示意畫面，呈現我們常做的四類系統。實際專案會依您的流程與品牌設計。</p>
     </div>
-    <div class="lines">
-      <a class="line-card line-card--photo" href="products.html" data-reveal>
-        <img class="bg-img" src="images/img_homepage.jpg" alt="" loading="lazy">
-        <span class="line-tag" data-i18n="lineRadarTag">雷達模組</span>
-        <div class="line-body">
-          <h3 data-i18n="lineRadarTitle">毫米波雷達模組</h3>
-          <p data-i18n="lineRadarDesc">15 款模組涵蓋 60 GHz 與 77 GHz 頻段，偵測距離從 0.3 m 到 500 m，支援 CAN、RS485、RS422、TTL 與 RJ45 等介面。</p>
-          <div class="line-specs"><span>60 GHz</span><span>77 GHz</span><span>0.3–500 m</span><span>CAN · RS485 · RJ45</span></div>
-          <span class="link-arrow"><span data-i18n="lineRadarLink">瀏覽全部產品</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+    <div class="sh-tabs" data-tabs data-reveal>
+      <div class="sh-tablist" role="tablist" aria-label="做出來的樣子"><button type="button" role="tab" id="sh-tab-1" aria-controls="sh-panel-1" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="shTab1">管理後台</span></button><button type="button" role="tab" id="sh-tab-2" aria-controls="sh-panel-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg><span data-i18n="shTab2">流程自動化</span></button><button type="button" role="tab" id="sh-tab-3" aria-controls="sh-panel-3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="shTab3">響應式網站</span></button><button type="button" role="tab" id="sh-tab-4" aria-controls="sh-panel-4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-i18n="shTab4">App 與擴充功能</span></button><span class="sh-ink" aria-hidden="true"></span></div>
+      <div class="sh-panel" role="tabpanel" id="sh-panel-1" aria-labelledby="sh-tab-1">
+        <div class="sh-copy">
+          <span class="sh-num">01</span>
+          <h3 data-i18n="sh1Title">多角色管理後台</h3>
+          <p data-i18n="sh1Desc">不同身分登入後只看到自己需要的功能。上傳、審查、回覆與統計都在同一個系統完成，進度一目了然。</p>
+          <ul class="sh-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh1P1">依角色設定權限與畫面</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh1P2">檔案上傳、線上審核與回覆</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh1P3">統計報表，進度即時掌握</span></li></ul>
+          <a class="link-arrow" href="services.html#cases"><span data-i18n="shCta">看相關案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
-      </a>
-      <a class="line-card line-card--code" href="services.html" data-reveal style="--d:.1s">
-        <span class="line-tag" data-i18n="lineSoftTag">開發服務</span>
-        <div class="code-win" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i><span>automation.py</span></div>
-<pre><span class="c"># 每天早上自動整理資料</span>
-<span class="k">def</span> <span class="f">daily_report</span>():
-    rows = fetch(<span class="s">"apps"</span>)
-    diff = compare(rows, last_week)
-    notify(team, diff)  <span class="cursor"></span></pre>
+        <div class="sh-visual" role="img" aria-label="示意畫面"><span class="demo-badge" data-i18n="mkDemo">示意畫面</span><div class="mock-win ">
+  <div class="mw-bar"><i></i><i></i><i></i><span class="mw-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>admin.example.com</span></div>
+  <div class="mw-body"><div class="dash">
+    <aside class="dash-side"><span class="dash-logo"></span><ul><li class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="mkNav1">總覽</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-i18n="mkNav2">報告</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.5 3 3 5-6"/></svg><span data-i18n="mkNav3">審查</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span data-i18n="mkNav4">帳號</span></li><li class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span data-i18n="mkNav5">設定</span></li></ul></aside>
+    <div class="dash-main">
+      <div class="dash-top"><b data-i18n="mkDashTitle">審查總覽</b><span class="dash-user"><span class="pill" data-i18n="mkRoleAdmin">管理員</span><span class="ava"></span></span></div>
+      <div class="dash-kpis">
+        <div class="kpi"><small data-i18n="mkKpi1">待審查</small><b>12</b><em class="up">+3</em></div>
+        <div class="kpi"><small data-i18n="mkKpi2">本月完成</small><b>48</b><em class="up">+18%</em></div>
+        <div class="kpi"><small data-i18n="mkKpi3">平均天數</small><b>3.2</b><em class="down">−0.6</em></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card"><small data-i18n="mkChart">每週處理量</small><div class="dash-chart"><i style="--h:38%;--d:0.00s"></i><i style="--h:52%;--d:0.06s"></i><i style="--h:44%;--d:0.12s"></i><i style="--h:70%;--d:0.18s"></i><i style="--h:62%;--d:0.24s"></i><i style="--h:84%;--d:0.30s"></i><i style="--h:58%;--d:0.36s"></i><i style="--h:76%;--d:0.42s"></i></div></div>
+        <div class="dash-card"><small data-i18n="mkTableTitle">最新上傳</small><ul class="dash-rows"><li><span class="mono">RPT-0412</span><span class="bar-mini"><i style="width:62%"></i></span><span class="st st-blue" data-i18n="mkSt1">審查中</span><span class="muted">12/16</span></li><li><span class="mono">RPT-0409</span><span class="bar-mini"><i style="width:100%"></i></span><span class="st st-green" data-i18n="mkSt2">已通過</span><span class="muted">12/15</span></li><li><span class="mono">RPT-0405</span><span class="bar-mini"><i style="width:35%"></i></span><span class="st st-amber" data-i18n="mkSt3">需補件</span><span class="muted">12/14</span></li><li><span class="mono">RPT-0398</span><span class="bar-mini"><i style="width:100%"></i></span><span class="st st-green" data-i18n="mkSt2">已通過</span><span class="muted">12/12</span></li></ul></div>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+      </div>
+      <div class="sh-panel" role="tabpanel" id="sh-panel-2" aria-labelledby="sh-tab-2" hidden>
+        <div class="sh-copy">
+          <span class="sh-num">02</span>
+          <h3 data-i18n="sh2Title">排程自動化流程</h3>
+          <p data-i18n="sh2Desc">原本每天要人工查詢、比對、整理的資料，交給排程程式自動完成，有異常才通知您。</p>
+          <ul class="sh-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh2P1">以 Python、Google Apps Script 與 GitHub Actions 建置</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh2P2">網頁資料蒐集與 OCR 文件檢查</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh2P3">結果自動彙整成報表</span></li></ul>
+          <a class="link-arrow" href="services.html#cases"><span data-i18n="shCta">看相關案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
-        <div class="line-body">
-          <h3 data-i18n="lineSoftTitle">系統開發與網站架設</h3>
-          <p data-i18n="lineSoftDesc">管理後台、企業官網、流程自動化與 AI 應用整合，從需求訪談到上線維運都由我們負責。</p>
-          <span class="link-arrow"><span data-i18n="lineSoftLink">查看服務與案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        <div class="sh-visual" role="img" aria-label="示意畫面"><span class="demo-badge" data-i18n="mkDemo">示意畫面</span><div class="flow-mock">
+  <div class="fl-grid">
+    <div class="fl-col"><div class="fl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg><span data-i18n="flSrc1">網站資料</span></div><div class="fl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 7h4M9.5 12l2.5 2.5L16 10"/></svg><span data-i18n="flSrc2">App 商店</span></div><div class="fl-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="flSrc3">上傳文件</span></div></div>
+    <div class="fl-link" aria-hidden="true"><i></i></div>
+    <div class="fl-node fl-node--run"><span class="fl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="flRun">排程程式</b><small data-i18n="flRunSub">每天 08:00</small></div></div>
+    <div class="fl-link" aria-hidden="true"><i></i></div>
+    <div class="fl-node"><span class="fl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span><div><b data-i18n="flCheck">比對與檢查</b><small data-i18n="flCheckSub">OCR · 規則比對</small></div></div>
+    <div class="fl-link" aria-hidden="true"><i></i></div>
+    <div class="fl-col"><div class="fl-chip fl-chip--out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span data-i18n="flOut1">彙整報表</span></div><div class="fl-chip fl-chip--out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="flOut2">Email 通知</span></div></div>
+  </div>
+  <div class="fl-log mono">
+    <p><span class="t">08:00:01</span> <span class="ok">▶</span> <span data-i18n="flRun">排程程式</span></p>
+    <p><span class="t">08:00:14</span> <span class="ok">✓</span> <span data-i18n="flLog1">檢查 126 筆資料</span></p>
+    <p><span class="t">08:00:15</span> <span class="warn">!</span> <span data-i18n="flLog2">發現 3 筆差異</span></p>
+    <p><span class="t">08:00:16</span> <span class="ok">✓</span> <span data-i18n="flLog3">報表已寄出</span><span class="cursor"></span></p>
+  </div>
+</div></div>
+      </div>
+      <div class="sh-panel" role="tabpanel" id="sh-panel-3" aria-labelledby="sh-tab-3" hidden>
+        <div class="sh-copy">
+          <span class="sh-num">03</span>
+          <h3 data-i18n="sh3Title">響應式多語系網站</h3>
+          <p data-i18n="sh3Desc">同一個網站在電腦、平板與手機上都排得好看、點得順手，並可切換多種語言。</p>
+          <ul class="sh-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh3P1">電腦、平板、手機自動調整版面</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh3P2">繁中、簡中、英文、日文等多語系</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh3P3">可依需求符合無障礙與資安規範</span></li></ul>
+          <a class="link-arrow" href="services.html#cases"><span data-i18n="shCta">看相關案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
-      </a>
+        <div class="sh-visual" role="img" aria-label="示意畫面"><span class="demo-badge" data-i18n="mkDemo">示意畫面</span><div class="resp-mock">
+  <div class="mock-win resp-desk">
+  <div class="mw-bar"><i></i><i></i><i></i><span class="mw-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>www.example.com</span></div>
+  <div class="mw-body"><div class="site-mini sm-desk">
+      <div class="sm-nav"><span class="sm-logo"></span><span class="sm-links"><i></i><i></i><i></i></span><span class="sm-lang">EN</span></div>
+      <div class="sm-hero"><i class="l1"></i><i class="l2"></i><i class="btn"></i></div>
+      <div class="sm-cards"><i></i><i></i><i></i></div>
+      <div class="sm-text"><i></i><i></i><i></i></div>
+    </div></div>
+</div>
+  <div class="phone resp-phone"><span class="notch"></span><div class="site-mini sm-phone">
+      <div class="sm-nav"><span class="sm-logo"></span><span class="sm-links"><i></i><i></i><i></i></span><span class="sm-lang">EN</span></div>
+      <div class="sm-hero"><i class="l1"></i><i class="l2"></i><i class="btn"></i></div>
+      <div class="sm-cards"><i></i><i></i><i></i></div>
+      <div class="sm-text"><i></i><i></i><i></i></div>
+    </div></div>
+  <div class="resp-langs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="on">繁中</span><span class="">简中</span><span class="">EN</span><span class="">JP</span></div>
+</div></div>
+      </div>
+      <div class="sh-panel" role="tabpanel" id="sh-panel-4" aria-labelledby="sh-tab-4" hidden>
+        <div class="sh-copy">
+          <span class="sh-num">04</span>
+          <h3 data-i18n="sh4Title">App 與瀏覽器擴充功能</h3>
+          <p data-i18n="sh4Desc">把地圖、即時資料與 AI 放進手機 App 或瀏覽器裡，做成每天都用得到的工具。</p>
+          <ul class="sh-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh4P1">iOS App：在地圖上呈現路線與站點</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh4P2">Chrome 擴充功能：即時字幕與網頁翻譯</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="sh4P3">可在本地端執行 AI，保護資料隱私</span></li></ul>
+          <a class="link-arrow" href="services.html#cases"><span data-i18n="shCta">看相關案例</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="sh-visual" role="img" aria-label="示意畫面"><span class="demo-badge" data-i18n="mkDemo">示意畫面</span><div class="apps-mock">
+  <div class="phone apps-phone"><span class="notch"></span><svg class="map-svg" viewBox="0 0 200 360" aria-hidden="true">
+      <defs><pattern id="mg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(23,102,255,.08)"/></pattern></defs>
+      <rect width="200" height="360" fill="#eef3fb"/><rect width="200" height="360" fill="url(#mg)"/>
+      <path d="M0 250 C40 230 60 260 100 240 S170 200 200 210 V360 H0Z" fill="#dce8fb"/>
+      <path class="ml ml1" d="M20 40 C60 80 60 140 100 170 S150 250 180 330"/>
+      <path class="ml ml2" d="M10 200 C60 190 110 160 190 110"/>
+      <path class="ml ml3" d="M100 20 C95 90 120 150 110 230 S90 320 70 350"/>
+      <g class="ms"><circle cx="100" cy="170" r="6"/><circle cx="58" cy="102" r="4.5"/><circle cx="148" cy="262" r="4.5"/><circle cx="140" cy="135" r="4.5"/><circle cx="113" cy="226" r="4.5"/><circle cx="40" cy="196" r="4.5"/></g>
+    </svg><div class="map-card"><span class="dotc"></span><b data-i18n="apRoute">路線與車站</b><small>• • •</small></div></div>
+  <div class="mock-win mock-win--dark apps-win">
+  <div class="mw-bar"><i></i><i></i><i></i><span class="mw-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>video.example.com</span></div>
+  <div class="mw-body"><div class="video-mock"><div class="vm-screen"><span class="vm-play"></span><div class="vm-wave"><i style="--d:0.00s"></i><i style="--d:0.09s"></i><i style="--d:0.18s"></i><i style="--d:0.27s"></i><i style="--d:0.36s"></i><i style="--d:0.45s"></i><i style="--d:0.54s"></i><i style="--d:0.63s"></i><i style="--d:0.72s"></i><i style="--d:0.81s"></i><i style="--d:0.90s"></i><i style="--d:0.99s"></i><i style="--d:1.08s"></i><i style="--d:1.17s"></i><i style="--d:1.26s"></i><i style="--d:1.35s"></i><i style="--d:1.44s"></i><i style="--d:1.53s"></i></div><p class="vm-sub" data-i18n="apSub">這裡會即時顯示中文字幕</p></div><div class="vm-ext"><span class="vm-ext-ico">AI</span><b data-i18n="svcTech4">本地 LLM 推論</b><span class="vm-toggle"></span></div></div></div>
+</div>
+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ux" id="uiux">
+  <div class="container">
+    <div class="section-head section-head--wide" data-reveal>
+      <p class="eyebrow" data-i18n="uxEyebrow">介面設計</p>
+      <h2 data-i18n="uxTitle">好用的系統，從理解您的流程開始</h2>
+      <p data-i18n="uxDesc">動手寫程式之前，我們會先把流程畫清楚、把畫面排好，跟您確認過再開始開發。</p>
+    </div>
+    <ol class="ux-steps">
+      <li class="ux-step" data-reveal style="--d:0.0s"><div class="ux-art ux-art--flow" aria-hidden="true">
+        <span class="n n1"></span><span class="n n2 dia"></span><span class="n n3"></span><span class="n n4"></span>
+        <svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M40 30 H100 M100 30 V60 M100 60 H160 M100 60 V95 H160" /></svg>
+      </div><span class="ux-n">01</span><h3 data-i18n="uxS1T">畫出流程圖</h3><p data-i18n="uxS1D">誰在什麼時候做什麼，一張圖講清楚。</p></li>
+      <li class="ux-step" data-reveal style="--d:0.1s"><div class="ux-art ux-art--wire" aria-hidden="true"><i class="w-top"></i><i class="w-side"></i><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i><i class="w-d"></i></div><span class="ux-n">02</span><h3 data-i18n="uxS2T">排出畫面草稿</h3><p data-i18n="uxS2D">先用簡單的線框確認欄位與操作順序。</p></li>
+      <li class="ux-step" data-reveal style="--d:0.2s"><div class="ux-art ux-art--ui" aria-hidden="true"><i class="u-top"></i><i class="u-side"></i><i class="u-a"></i><i class="u-b"></i><i class="u-c"></i><i class="u-d"></i></div><span class="ux-n">03</span><h3 data-i18n="uxS3T">做成實際介面</h3><p data-i18n="uxS3D">套用品牌色彩，在電腦與手機上實測。</p></li>
+    </ol>
+    <div class="ux-prs">
+      <div class="ux-pr" data-reveal style="--d:0.00s"><span class="ux-pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span><h3 data-i18n="uxP1T">依角色顯示功能</h3><p data-i18n="uxP1D">每個人登入後只看到自己要處理的事，不會被用不到的按鈕干擾。</p></div>
+      <div class="ux-pr" data-reveal style="--d:0.08s"><span class="ux-pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3 data-i18n="uxP2T">電腦手機都順手</h3><p data-i18n="uxP2D">版面依螢幕自動調整，在外面用手機也能完成審核或查詢。</p></div>
+      <div class="ux-pr" data-reveal style="--d:0.16s"><span class="ux-pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.5 3 3 5-6"/></svg></span><h3 data-i18n="uxP3T">清楚的狀態與提示</h3><p data-i18n="uxP3D">用顏色與標籤標示進度，送出、錯誤與完成都有明確回饋。</p></div>
+      <div class="ux-pr" data-reveal style="--d:0.24s"><span class="ux-pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-i18n="uxP4T">無障礙與多語系</h3><p data-i18n="uxP4D">可依需求符合無障礙網站規範，並支援多種語言切換。</p></div>
     </div>
   </div>
 </section>
 
 <section class="section section--white">
-  <div class="container">
-    <div class="section-head section-head--split" data-reveal>
-      <div>
-        <p class="eyebrow" data-i18n="homeAppsEyebrow">應用場景</p>
-        <h2 data-i18n="homeAppsTitle">為不同場景設計的雷達</h2>
-        <p data-i18n="homeAppsDesc">選擇應用場景，直接看到對應的型號與規格。</p>
-      </div>
-      <a class="btn btn-outline" href="products.html"><span data-i18n="navAllProducts">全部雷達產品</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
-    </div>
-    <div class="apps">
-      <a class="app-tile" href="products.html?filter=Drone" data-reveal style="--d:0.00s">
-        <div class="app-top"><span class="app-ico"><img src="images/sidebar-drone.png" alt=""></span><span class="app-count" data-i18n="appCount8">8 款型號</span></div>
-        <h3 data-i18n="drone">無人機</h3>
-        <p data-i18n="appDroneDesc">偵測 1–200 m，最輕 30 g 以下，適合避障與仿地飛行。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="app-tile" href="products.html?filter=Smart%20Traffic" data-reveal style="--d:0.08s">
-        <div class="app-top"><span class="app-ico"><img src="images/sidebar-smart-traffic.png" alt=""></span><span class="app-count" data-i18n="appCount4">4 款型號</span></div>
-        <h3 data-i18n="smartTraffic">智慧交通</h3>
-        <p data-i18n="appTrafficDesc">最遠 500 m、最多追蹤 256 個目標，IP67 防水。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="app-tile" href="products.html?filter=Robot" data-reveal style="--d:0.16s">
-        <div class="app-top"><span class="app-ico"><img src="images/sidebar-robot.png" alt=""></span><span class="app-count" data-i18n="appCount1">1 款型號</span></div>
-        <h3 data-i18n="robotObstacle">機器人避障</h3>
-        <p data-i18n="appRobotDesc">偵測 1–20 m，40×40 mm 小尺寸，俯仰視角 ±26°。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="app-tile" href="products.html?filter=Indoor%20Person" data-reveal style="--d:0.24s">
-        <div class="app-top"><span class="app-ico"><img src="images/sidebar-indoor-person.png" alt=""></span><span class="app-count" data-i18n="appCount2">2 款型號</span></div>
-        <h3 data-i18n="indoorPerson">室內人員檢測</h3>
-        <p data-i18n="appIndoorDesc">偵測 0.3–10 m，俯仰視角 ±30°，最多 10 個目標。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--dark">
-  <div class="container">
-    <div class="section-head section-head--split" data-reveal>
-      <div>
-        <p class="eyebrow" data-i18n="homeSvcEyebrow">開發服務</p>
-        <h2 data-i18n="homeSvcTitle">把繁瑣的人工流程，交給系統處理</h2>
-        <p data-i18n="homeSvcDesc">從企業官網到多角色管理後台，我們依您的實際作業流程量身打造。</p>
-      </div>
-      <a class="btn btn-ghost" href="services.html"><span data-i18n="homeSvcAll">查看全部服務</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
-    </div>
-    <div class="svc-rows">
-      <a class="svc-row" href="services.html#services" data-reveal>
-        <span class="svc-num">01</span>
-        <h3 data-i18n="svcS1Title">系統開發</h3>
-        <p data-i18n="svcS1Desc">管理後台、資料庫與多角色權限系統，依實際作業流程客製，支援檔案上傳、線上審核與統計報表。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="svc-row" href="services.html#services" data-reveal>
-        <span class="svc-num">02</span>
-        <h3 data-i18n="svcS2Title">網站架設</h3>
-        <p data-i18n="svcS2Desc">企業官網、形象網站與多語系網站，響應式設計，手機與電腦都好用；可依需求符合資安規範與無障礙網站規範。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="svc-row" href="services.html#services" data-reveal>
-        <span class="svc-num">03</span>
-        <h3 data-i18n="svcS3Title">流程自動化與資料蒐集</h3>
-        <p data-i18n="svcS3Desc">以 Python、Google Apps Script 與 GitHub Actions 建置排程任務，自動蒐集、比對與彙整資料，減少重複的人工作業。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="svc-row" href="services.html#services" data-reveal>
-        <span class="svc-num">04</span>
-        <h3 data-i18n="svcS4Title">AI 應用整合</h3>
-        <p data-i18n="svcS4Desc">導入 OCR 文件辨識、語音辨識與大型語言模型（LLM），可選擇在本地端運算，兼顧效能與資料隱私。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-      <a class="svc-row" href="services.html#services" data-reveal>
-        <span class="svc-num">05</span>
-        <h3 data-i18n="svcS5Title">App 與瀏覽器擴充功能</h3>
-        <p data-i18n="svcS5Desc">iOS App 與 Chrome 擴充功能開發，結合地圖、即時資料與 AI，打造貼近實際使用情境的工具。</p>
-        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section">
   <div class="container">
     <div class="section-head section-head--split" data-reveal>
       <div>
@@ -335,7 +371,7 @@
   </div>
 </section>
 
-<section class="section section--white section--tight">
+<section class="section section--tight">
   <div class="container">
     <div class="section-head center" data-reveal>
       <p class="eyebrow" data-i18n="svcProcessTitle">合作流程</p>
@@ -351,6 +387,66 @@
   </div>
 </section>
 
+<section class="section section--dark radar-sec">
+  <div class="container">
+    <div class="radar-sec-grid">
+      <div data-reveal>
+        <p class="eyebrow eyebrow--light" data-i18n="homeRadarEyebrow">硬體產品線</p>
+        <h2 class="radar-sec-title" data-i18n="homeRadarTitle">毫米波雷達模組，看得更遠、更準</h2>
+        <p class="radar-sec-desc" data-i18n="lineRadarDesc">15 款模組涵蓋 60 GHz 與 77 GHz 頻段，偵測距離從 0.3 m 到 500 m，支援 CAN、RS485、RS422、TTL 與 RJ45 等介面。</p>
+        <div class="radar-stats">
+          <div><b>15</b><small data-i18n="statModels">款雷達模組型號</small></div>
+          <div><b>500<em>m</em></b><small data-i18n="statRange">最遠偵測距離（I500）</small></div>
+          <div><b>0.02<em>m</em></b><small data-i18n="statAccuracy">最佳距離精度</small></div>
+          <div><b>±60<em>°</em></b><small data-i18n="statFov">水平視場角（全系列）</small></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="products.html"><span data-i18n="homeBtnProducts">探索雷達產品</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+          <a class="btn btn-ghost" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+        </div>
+      </div>
+      <div class="radar-wrap radar-wrap--sm" data-reveal style="--d:.15s" aria-hidden="true">
+        <div class="radar-outer"></div>
+        <div class="radar"></div>
+        <div class="radar-sweep"></div>
+        <span class="blip" style="left:68%;top:26%;animation-delay:-.6s"></span>
+        <span class="blip" style="left:30%;top:36%;animation-delay:-3.8s"></span>
+        <span class="blip" style="left:74%;top:66%;animation-delay:-1.9s"></span>
+        <span class="blip" style="left:38%;top:74%;animation-delay:-3.0s"></span>
+        <div class="radar-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg></div>
+        <div class="float-card fc-1"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20a16 16 0 0 1 16-16"/><path d="M8 20a12 12 0 0 1 12-12"/><path d="M12 20a8 8 0 0 1 8-8"/><circle cx="4" cy="20" r="1.5" fill="currentColor"/></svg></span><div><b>500 m</b><small data-i18n="fcRange">最遠偵測距離</small></div></div>
+        <div class="float-card fc-3"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0 2 3 2 3"/></svg></span><div><b>60 / 77 GHz</b><small data-i18n="fcBands">雙頻段可選</small></div></div>
+      </div>
+    </div>
+    <div class="apps apps--dark">
+      <a class="app-tile app-tile--dark" href="products.html?filter=Drone" data-reveal style="--d:0.00s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-drone.png" alt=""></span><span class="app-count" data-i18n="appCount8">8 款型號</span></div>
+        <h3 data-i18n="drone">無人機</h3>
+        <p data-i18n="appDroneDesc">偵測 1–200 m，最輕 30 g 以下，適合避障與仿地飛行。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile app-tile--dark" href="products.html?filter=Smart%20Traffic" data-reveal style="--d:0.08s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-smart-traffic.png" alt=""></span><span class="app-count" data-i18n="appCount4">4 款型號</span></div>
+        <h3 data-i18n="smartTraffic">智慧交通</h3>
+        <p data-i18n="appTrafficDesc">最遠 500 m、最多追蹤 256 個目標，IP67 防水。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile app-tile--dark" href="products.html?filter=Robot" data-reveal style="--d:0.16s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-robot.png" alt=""></span><span class="app-count" data-i18n="appCount1">1 款型號</span></div>
+        <h3 data-i18n="robotObstacle">機器人避障</h3>
+        <p data-i18n="appRobotDesc">偵測 1–20 m，40×40 mm 小尺寸，俯仰視角 ±26°。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="app-tile app-tile--dark" href="products.html?filter=Indoor%20Person" data-reveal style="--d:0.24s">
+        <div class="app-top"><span class="app-ico"><img src="images/sidebar-indoor-person.png" alt=""></span><span class="app-count" data-i18n="appCount2">2 款型號</span></div>
+        <h3 data-i18n="indoorPerson">室內人員檢測</h3>
+        <p data-i18n="appIndoorDesc">偵測 0.3–10 m，俯仰視角 ±30°，最多 10 個目標。</p>
+        <span class="go-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section section--tight tech-strip">
     <p class="tech-caption" data-i18n="svcTechDesc">我們常用的工具與技術</p>
     <div class="marquee"><div class="marquee-track"><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span><span class="tech-pill">Google Apps Script</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">HTML / CSS / JavaScript</span><span class="tech-pill" data-i18n="svcTech6">無障礙網站</span><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span><span class="tech-pill">Python</span><span class="tech-pill" data-i18n="svcTech1">網頁爬蟲</span><span class="tech-pill">Google Apps Script</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">HTML / CSS / JavaScript</span><span class="tech-pill" data-i18n="svcTech6">無障礙網站</span><span class="tech-pill">iOS</span><span class="tech-pill">Chrome Extension</span></div></div>
@@ -363,7 +459,7 @@
       <div class="ring-deco" aria-hidden="true"><div class="radar"></div><div class="radar-sweep"></div></div>
       <div>
         <h2 data-i18n="ctaTitle">有想法？我們一起把它做出來。</h2>
-        <p data-i18n="ctaDesc">無論是雷達模組選型或系統開發需求，歡迎與我們聯繫，我們會儘快回覆。</p>
+        <p data-i18n="ctaDesc">無論是系統開發或雷達模組選型，歡迎與我們聯繫，我們會儘快回覆。</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-light" href="contact_us.html"><span data-i18n="ctaContact">聯絡我們</span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
@@ -378,7 +474,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="images/luxwave-logo.png" alt="LuxWave" width="139" height="30">
-        <p data-i18n="footerTagline">毫米波雷達模組與客製化軟體開發。</p>
+        <p data-i18n="footerTagline">客製化軟體開發與毫米波雷達模組。</p>
       </div>
       <div>
         <h4 data-i18n="footerProducts">產品</h4>
@@ -415,7 +511,7 @@
     </div>
   </div>
 </footer>
-<script src="translations.js?v=20261218b"></script>
-<script src="script.js?v=20261218b"></script>
+<script src="translations.js?v=20261218c"></script>
+<script src="script.js?v=20261218c"></script>
 </body>
 </html>
